@@ -4,8 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="">
-  <meta name="description" content="GeoAtlas 2.0: Explora el mundo. Aprende geografía. Descubre el planeta. Plataforma educativa interactiva con mapas, fichas de países, lecciones y juegos de geografía.">
-  <title>GeoAtlas 2.0 — Explora el mundo. Aprende geografía. Descubre el planeta.</title>
+  <meta name="description" content="GeoAtlas – Juegos Educativos de Geografía Mundial: juegos de geografía, juegos de capitales del mundo, juegos de países, juegos de banderas, fichas de países y mapas interactivos.">
+  <meta name="keywords" content="juegos de geografía, juegos de capitales del mundo, juegos de países, juegos de banderas, aprender geografía mundial, mapas interactivos de países">
+  <link rel="canonical" href="./">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GeoAtlas – Juegos Educativos de Geografía Mundial">
+  <meta property="og:description" content="Aprende geografía mundial con juegos de geografía, juegos de capitales del mundo, juegos de países, juegos de banderas, fichas de países y mapas interactivos.">
+  <title>GeoAtlas – Juegos Educativos de Geografía Mundial</title>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "GeoAtlas",
+      "applicationCategory": "EducationalApplication",
+      "inLanguage": "es",
+      "description": "Plataforma educativa para aprender geografía mundial mediante juegos de geografía, juegos de capitales del mundo, juegos de países, juegos de banderas, fichas de países y mapas interactivos."
+    }
+  </script>
 
   <!-- Google Consent Mode v2 (Denegado por defecto hasta aceptación explícita) + GA4 -->
   <script>
@@ -34,936 +50,505 @@
   <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 
-  <!-- Estilos de GeoAtlas 2.0 -->
-  <link rel="stylesheet" href="geoatlas-v2.css">
-
   <style>
     :root {
-      --bg: #f4f7fb;
-      --surface: #ffffff;
-      --surface-soft: #eef3fa;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --accent: #0ea5e9;
-      --success: #16a34a;
+      --ocean-deep: #07284a;
+      --ocean-mid: #0e4b82;
+      --ocean-bright: #1d6fd6;
+      --forest-deep: #0f4c3a;
+      --forest-mid: #177256;
+      --gold-accent: #d99b16;
+      --gold-soft: #fef3c7;
+      --bg-canvas: #eef4fa;
+      --bg-card: #ffffff;
+      --bg-subtle: #f3f7fc;
+      --ink-primary: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+      --border-soft: #cbd5e1;
+      --border-strong: #94a3b8;
       --success-bg: #dcfce7;
-      --danger: #dc2626;
+      --success-ink: #14532d;
       --danger-bg: #fee2e2;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --border: #cbd5e1;
-      --ocean: #dbeafe;
-      --land: #e2e8f0;
-      --land-hover: #93c5fd;
-      --land-active: #2563eb;
-      --land-solved: #22c55e;
-      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
-      --radius: 14px;
+      --danger-ink: #7f1d1d;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 10px 28px rgba(7, 40, 74, 0.08);
+      --shadow-float: 0 18px 40px rgba(7, 40, 74, 0.16);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      color: var(--ink-primary);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(29, 111, 214, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(23, 114, 86, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(217, 155, 22, 0.10), transparent 45%),
+        var(--bg-canvas);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      line-height: 1.58;
     }
 
-    /* Barra superior */
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+    .ga-header {
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 60;
+      background: linear-gradient(135deg, var(--ocean-deep) 0%, var(--ocean-mid) 65%, var(--forest-deep) 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 24px rgba(7, 40, 74, 0.22);
+      border-bottom: 2px solid rgba(217, 155, 22, 0.45);
     }
 
-    .nav-container {
+    .ga-header-inner {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 0.85rem 1.25rem;
+      padding: 0.75rem 1.25rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.85rem;
     }
 
-    .brand {
-      display: flex;
+    .ga-brand {
+      display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.65rem;
+      color: #ffffff;
       text-decoration: none;
-      color: var(--text);
       font-weight: 800;
-      font-size: 1.3rem;
-      cursor: pointer;
+      font-size: 1.25rem;
     }
 
-    .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
+    .ga-brand-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-accent), #f59e0b);
+      color: var(--ocean-deep);
       display: grid;
       place-items: center;
-      font-size: 1.15rem;
+      font-size: 1.25rem;
     }
 
-    nav.main-menu {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
+    .ga-brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #cbd5e1;
     }
 
-    .nav-btn {
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.92rem;
-      padding: 0.48rem 0.85rem;
+    .ga-nav { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+
+    .ga-nav-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 0.45rem 0.78rem;
       border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.18s ease;
     }
 
-    .nav-btn:hover {
-      background: var(--surface-soft);
-      color: var(--primary);
-    }
+    .ga-nav-btn:hover { background: rgba(255, 255, 255, 0.18); color: #ffffff; transform: translateY(-1px); }
+    .ga-nav-btn.active { background: linear-gradient(135deg, var(--gold-accent), #eab308); color: var(--ocean-deep); border-color: transparent; font-weight: 700; }
 
-    .nav-btn.active {
-      background: var(--primary);
-      color: #fff;
-    }
+    .ga-main { max-width: 1280px; margin: 0 auto; padding: 1.5rem 1.25rem 3.5rem; }
+    .view { display: none; animation: fadeInView 0.24s ease; }
+    .view.active { display: block; }
 
-    main {
-      flex: 1;
-      max-width: 1280px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 1.5rem 1.25rem 3rem;
-    }
-
-    .view { display: none; }
-    .view.active { display: block; animation: fadeIn 0.25s ease; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+    @keyframes fadeInView {
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Portada / Inicio */
-    .hero {
-      background: linear-gradient(135deg, #06283d 0%, #0f4c5c 45%, #15803d 100%);
-      color: #fff;
-      border-radius: 22px;
-      padding: 2.75rem 2rem;
-      margin-bottom: 2rem;
-      box-shadow: var(--shadow);
-    }
-
-    .hero-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 0.32rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.1rem, 4.4vw, 3.2rem);
-      line-height: 1.12;
-      margin-bottom: 0.55rem;
-      letter-spacing: -0.02em;
-    }
-
-    .hero-tagline {
-      font-size: clamp(1.05rem, 2vw, 1.3rem);
-      font-weight: 700;
-      color: #bbf7d0;
-      margin-bottom: 1rem;
-    }
-
-    .hero p {
-      max-width: 720px;
-      color: #e2e8f0;
-      font-size: 1.03rem;
+    .ga-hero {
+      background: linear-gradient(135deg, #07284a 0%, #0d477a 55%, #125c47 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-float);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       margin-bottom: 1.5rem;
     }
 
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 2.25rem;
-    }
+    .ga-hero h1 { margin: 0.45rem 0 0.75rem; font-size: clamp(1.65rem, 3.2vw, 2.45rem); line-height: 1.18; }
+    .ga-hero p { margin: 0 0 1.25rem; color: #e2e8f0; max-width: 780px; font-size: 1.02rem; }
 
-    .game-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.65rem;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.1rem;
-    }
-
-    .game-card-tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--primary);
-      background: var(--surface-soft);
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-      width: fit-content;
-    }
-
-    .game-card h2 {
-      font-size: 1.35rem;
-      margin: 0.35rem 0;
-    }
-
-    .game-card p {
-      color: var(--text-muted);
-      font-size: 0.96rem;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 0.75rem 1.25rem;
-      font-size: 0.98rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.18s ease;
+    .ga-kicker {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-    }
-
-    .btn-primary:hover { background: var(--primary-hover); }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.6rem 1rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .btn-secondary:hover {
-      background: var(--surface-soft);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    /* Sección editorial educativa */
-    .edu-section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-      box-shadow: var(--shadow);
-    }
-
-    .edu-section h2 {
-      font-size: 1.3rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .edu-section p {
-      color: var(--text-muted);
-      margin-bottom: 0.85rem;
-    }
-
-    .edu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-
-    .edu-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
-    }
-
-    .edu-item h3 {
-      font-size: 1rem;
-      margin-bottom: 0.35rem;
-      color: var(--primary);
-    }
-
-    .edu-item p {
-      font-size: 0.9rem;
-      margin-bottom: 0;
-    }
-
-    /* Interfaz de Juego */
-    .game-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      box-shadow: var(--shadow);
-    }
-
-    .game-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 1rem;
-    }
-
-    .prompt-box {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-
-    .prompt-label {
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .prompt-target {
-      font-size: clamp(1.35rem, 2.8vw, 1.9rem);
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .status-area {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .progress-pill {
-      background: var(--surface-soft);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 0.45rem 0.9rem;
+      gap: 0.4rem;
+      background: rgba(217, 155, 22, 0.22);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fde68a;
+      padding: 0.28rem 0.75rem;
       border-radius: 999px;
-      border: 1px solid var(--border);
-    }
-
-    .feedback-banner {
-      min-height: 44px;
-      border-radius: 10px;
-      padding: 0.6rem 1rem;
-      margin-bottom: 0.9rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      background: var(--surface-soft);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      transition: all 0.2s ease;
     }
 
-    .feedback-banner.correct {
-      background: var(--success-bg);
-      color: var(--success);
-      border-color: #86efac;
+    .ga-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 1.35rem;
     }
 
-    .feedback-banner.incorrect {
-      background: var(--danger-bg);
-      color: var(--danger);
-      border-color: #fca5a5;
+    .ga-card-accent-ocean { border-top: 4px solid var(--ocean-bright); }
+    .ga-card-accent-forest { border-top: 4px solid var(--forest-mid); }
+    .ga-card-accent-gold { border-top: 4px solid var(--gold-accent); }
+
+    .ga-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.1rem; }
+    .ga-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.1rem; }
+    .ga-grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 1rem; }
+
+    .ga-stats-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.85rem; margin-bottom: 1.5rem; }
+    .ga-stat-box { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 0.95rem 1.1rem; box-shadow: var(--shadow-card); }
+    .ga-stat-val { font-size: 1.5rem; font-weight: 800; color: var(--ocean-mid); line-height: 1.2; }
+    .ga-stat-lbl { font-size: 0.82rem; color: var(--ink-muted); font-weight: 600; }
+
+    .ga-search-bar { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+    .ga-input, .ga-select { border: 1px solid var(--border-strong); background: var(--bg-subtle); color: var(--ink-primary); padding: 0.62rem 0.85rem; border-radius: var(--radius-sm); font-size: 0.94rem; flex: 1 1 220px; }
+    .ga-input:focus, .ga-select:focus { outline: 2px solid var(--ocean-bright); background: #ffffff; }
+    .ga-search-results { margin-top: 0.9rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.75rem; }
+    .ga-result-item { border: 1px solid var(--border-soft); background: var(--bg-subtle); border-radius: var(--radius-md); padding: 0.85rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.45rem; }
+
+    .ga-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      border-radius: var(--radius-sm); padding: 0.56rem 0.95rem; font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; border: 1px solid transparent; transition: all 0.16s ease; text-decoration: none;
     }
+    .ga-btn:hover { transform: translateY(-1px); }
+    .ga-btn-primary { background: linear-gradient(135deg, var(--ocean-bright), var(--ocean-mid)); color: #ffffff; }
+    .ga-btn-forest { background: linear-gradient(135deg, var(--forest-mid), var(--forest-deep)); color: #ffffff; }
+    .ga-btn-gold { background: linear-gradient(135deg, var(--gold-accent), #b45309); color: #ffffff; }
+    .ga-btn-secondary { background: #ffffff; color: var(--ink-primary); border-color: var(--border-strong); }
+    .ga-btn-secondary:hover { background: var(--bg-subtle); }
+    .ga-btn-ghost { background: rgba(14, 75, 130, 0.08); color: var(--ocean-mid); border-color: transparent; padding: 0.42rem 0.75rem; font-size: 0.84rem; }
 
-    /* Selector de continentes */
-    .continent-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
+    .ga-pill-row, .ga-topic-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.75rem 0; }
+    .ga-pill, .ga-chip, .continent-btn {
+      background: var(--bg-subtle); color: var(--ink-secondary); border: 1px solid var(--border-soft);
+      border-radius: 999px; padding: 0.42rem 0.85rem; font-size: 0.85rem; font-weight: 600; cursor: pointer;
     }
+    .ga-pill.active, .ga-chip.active, .continent-btn.active { background: var(--ocean-mid); color: #ffffff; border-color: var(--ocean-mid); }
 
-    .continent-btn {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      padding: 0.5rem 0.9rem;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
+    .ga-map-shell {
+      width: 100%; height: 470px;
+      background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 100%);
+      border-radius: var(--radius-md); border: 1px solid var(--border-strong); overflow: hidden; position: relative;
     }
+    .ga-map-shell svg { width: 100%; height: 100%; display: block; }
+    .country-path { fill: #f8fafc; stroke: #475569; stroke-width: 0.65; cursor: pointer; transition: fill 0.16s ease, opacity 0.2s ease; }
+    .country-path:hover { fill: #93c5fd; }
+    .country-path.solved { fill: #16a34a; stroke: #14532d; }
+    .country-path.dimmed { opacity: 0.22; }
+    .country-path.wrong-flash { fill: #dc2626; }
 
-    .continent-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
+    .ga-feedback { margin-top: 0.8rem; padding: 0.75rem 1rem; border-radius: var(--radius-sm); background: var(--bg-subtle); border: 1px solid var(--border-soft); font-weight: 600; }
+    .ga-feedback.correct { background: var(--success-bg); color: var(--success-ink); border-color: #86efac; }
+    .ga-feedback.incorrect { background: var(--danger-bg); color: var(--danger-ink); border-color: #fca5a5; }
+    .ga-complete-banner { display: none; margin-top: 1rem; padding: 1.1rem; border-radius: var(--radius-md); background: #ecfdf5; border: 1px solid #34d399; color: #064e3b; }
+    .ga-complete-banner.visible { display: block; }
 
-    .continent-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    .ga-section-header-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.85rem; margin-bottom: 0.5rem; }
+    .ga-badge { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 0.78rem; font-weight: 700; padding: 0.22rem 0.65rem; border-radius: 999px; margin-bottom: 0.35rem; }
+    .ga-tag { display: inline-block; background: var(--bg-subtle); border: 1px solid var(--border-soft); border-radius: 6px; padding: 0.2rem 0.55rem; font-size: 0.78rem; font-weight: 600; color: var(--ink-secondary); }
+    .ga-tag-gold { background: var(--gold-soft); color: #92400e; border-color: #fcd34d; }
+    .ga-lead-text { font-size: 1.02rem; color: var(--ink-secondary); }
+    .ga-callout { border-radius: var(--radius-md); padding: 0.95rem 1.05rem; border: 1px solid var(--border-soft); }
+    .ga-callout-ocean { background: #f0f9ff; border-left: 4px solid var(--ocean-bright); }
+    .ga-callout-forest { background: #f0fdf4; border-left: 4px solid var(--forest-mid); }
 
-    /* Contenedor del Mapa Interactivo */
-    .map-wrapper {
-      position: relative;
-      width: 100%;
-      height: 540px;
-      background: var(--ocean);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      touch-action: none;
-    }
+    .ga-quiz-box { margin-top: 1.25rem; padding-top: 1.15rem; border-top: 1px dashed var(--border-strong); }
+    .ga-options-stack, .ga-choices-grid { display: grid; gap: 0.6rem; margin-top: 0.75rem; }
+    .ga-choices-grid { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .ga-choice-btn { text-align: left; padding: 0.75rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: #ffffff; color: var(--ink-primary); font-weight: 600; cursor: pointer; }
+    .ga-choice-btn:hover { background: var(--bg-subtle); border-color: var(--ocean-bright); }
+    .ga-choice-btn.correct, .ga-choice-btn.is-right { background: var(--success-bg); border-color: #16a34a; color: var(--success-ink); }
+    .ga-choice-btn.incorrect, .ga-choice-btn.is-wrong { background: var(--danger-bg); border-color: #dc2626; color: var(--danger-ink); }
+    .ga-inline-feedback { margin-top: 0.75rem; font-weight: 700; }
 
-    @media (max-width: 680px) {
-      .map-wrapper { height: 400px; }
-    }
+    .ga-profiles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+    .ga-profile-card { border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 1rem; background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); cursor: pointer; }
+    .ga-profile-card:hover { transform: translateY(-2px); border-color: var(--ocean-bright); }
+    .ga-profile-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.65rem; }
+    .ga-flag-frame { width: 64px; height: 42px; border-radius: 6px; overflow: hidden; border: 1px solid var(--border-soft); background: #e2e8f0; display: grid; place-items: center; }
+    .ga-flag-frame svg { width: 100%; height: 100%; display: block; }
+    .ga-continent-pill { font-size: 0.75rem; font-weight: 700; background: #e0f2fe; color: var(--ocean-mid); padding: 0.2rem 0.55rem; border-radius: 999px; }
 
-    svg.world-map {
-      width: 100%;
-      height: 100%;
-      display: block;
-      cursor: grab;
-    }
+    .ga-modal-backdrop { position: fixed; inset: 0; background: rgba(7, 40, 74, 0.58); z-index: 120; display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .ga-modal-backdrop.open { display: flex; }
+    .ga-modal-card { background: #ffffff; border-radius: var(--radius-lg); max-width: 640px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 1.5rem; box-shadow: var(--shadow-float); border: 1px solid var(--border-soft); }
 
-    svg.world-map:active { cursor: grabbing; }
+    .ga-atlas-selected { margin-top: 0.85rem; padding: 0.85rem 1rem; border-radius: var(--radius-sm); background: #f0f9ff; border: 1px solid #bae6fd; color: var(--ink-primary); }
 
-    .country-path {
-      fill: var(--land);
-      stroke: #64748b;
-      stroke-width: 0.55px;
-      vector-effect: non-scaling-stroke;
-      transition: fill 0.14s ease;
-      cursor: pointer;
-    }
+    .ga-footer { max-width: 1280px; margin: 2rem auto 0; padding: 1.5rem 1.25rem 2.5rem; border-top: 1px solid var(--border-soft); color: var(--ink-secondary); font-size: 0.9rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    .ga-footer a { color: var(--ocean-mid); font-weight: 600; text-decoration: none; }
+    .ga-footer a:hover { text-decoration: underline; }
 
-    .country-path:hover { fill: var(--land-hover); }
-    .country-path.solved { fill: var(--land-solved); }
-    .country-path.wrong-flash { fill: #ef4444 !important; }
-    .country-path.dimmed { fill: #cbd5e1; opacity: 0.65; }
+    .ga-cookie-banner { position: fixed; bottom: 1rem; left: 1rem; right: 1rem; max-width: 760px; margin: 0 auto; background: #ffffff; border: 2px solid var(--ocean-mid); border-radius: var(--radius-lg); padding: 1.15rem 1.3rem; box-shadow: var(--shadow-float); z-index: 140; display: none; }
+    .ga-cookie-banner.visible { display: block; }
 
-    .map-controls {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      z-index: 10;
-    }
-
-    .map-ctrl-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.95);
-      color: var(--text);
-      font-size: 1.15rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
-      display: grid;
-      place-items: center;
-    }
-
-    .map-ctrl-btn:hover {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .map-loading {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      background: rgba(219, 234, 254, 0.92);
-      font-weight: 700;
-      color: var(--primary);
-      z-index: 15;
-    }
-
-    .round-complete-box {
-      display: none;
-      margin-top: 1rem;
-      padding: 1.25rem;
-      border-radius: 12px;
-      background: var(--success-bg);
-      border: 1px solid #86efac;
-      color: #14532d;
-      text-align: center;
-    }
-
-    .round-complete-box.visible { display: block; }
-
-    /* Pie de página */
-    footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 1.5rem 1.25rem;
-      margin-top: auto;
-    }
-
-    .footer-container {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .footer-links a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .footer-links a:hover { text-decoration: underline; }
-
-    .cookie-settings-link {
-      background: none;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.3rem 0.75rem;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .cookie-settings-link:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    /* Banner de consentimiento de cookies */
-    .cookie-banner {
-      position: fixed;
-      left: 1rem;
-      right: 1rem;
-      bottom: 1rem;
-      max-width: 960px;
-      margin: 0 auto;
-      background: #0f172a;
-      color: #f8fafc;
-      border-radius: 14px;
-      padding: 1.15rem 1.35rem;
-      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.28);
-      z-index: 100;
-      display: none;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .cookie-banner.visible { display: flex; }
-
-    .cookie-banner p {
-      flex: 1 1 420px;
-      font-size: 0.9rem;
-      color: #e2e8f0;
-    }
-
-    .cookie-banner a {
-      color: #38bdf8;
-      text-decoration: underline;
-    }
-
-    .cookie-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .btn-cookie-accept {
-      background: #22c55e;
-      color: #052e16;
-      border: none;
-      border-radius: 8px;
-      padding: 0.55rem 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-cookie-reject {
-      background: transparent;
-      color: #f8fafc;
-      border: 1px solid #64748b;
-      border-radius: 8px;
-      padding: 0.55rem 1rem;
-      font-weight: 600;
-      cursor: pointer;
+    @media (max-width: 640px) {
+      .ga-hero { padding: 1.35rem; }
+      .ga-map-shell { height: 340px; }
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <div class="nav-container">
-      <a class="brand" onclick="switchView('home')" role="button" tabindex="0">
-        <span class="brand-icon" aria-hidden="true">🌍</span>
-        <span>GeoAtlas</span>
+  <header class="ga-header">
+    <div class="ga-header-inner">
+      <a class="ga-brand" href="#inicio" onclick="event.preventDefault(); switchView('home')" role="button" tabindex="0">
+        <span class="ga-brand-emblem" aria-hidden="true">🌍</span>
+        <span>
+          GeoAtlas
+          <span class="ga-brand-sub">Juegos Educativos de Geografía Mundial</span>
+        </span>
       </a>
-      <nav class="main-menu" aria-label="Navegación principal">
-        <button class="nav-btn active" id="nav-home" onclick="switchView('home')">Inicio</button>
-        <button class="nav-btn" id="nav-learn" onclick="switchView('learn')">Aprende</button>
-        <button class="nav-btn" id="nav-atlas" onclick="switchView('atlas')">Atlas Interactivo</button>
-        <button class="nav-btn" id="nav-profiles" onclick="switchView('profiles')">Fichas de Países</button>
-        <button class="nav-btn" id="nav-countries" onclick="switchView('countries')">Países del Mundo</button>
-        <button class="nav-btn" id="nav-capitals" onclick="switchView('capitals')">Capitales por Continente</button>
-        <button class="nav-btn" id="nav-games" onclick="switchView('games')">Más Juegos</button>
+      <nav class="ga-nav" aria-label="Navegación principal">
+        <button type="button" class="ga-nav-btn active" id="nav-home" onclick="switchView('home')">Inicio</button>
+        <button type="button" class="ga-nav-btn" id="nav-learn" onclick="switchView('learn')">Aprende</button>
+        <button type="button" class="ga-nav-btn" id="nav-atlas" onclick="switchView('atlas')">Atlas Interactivo</button>
+        <button type="button" class="ga-nav-btn" id="nav-profiles" onclick="switchView('profiles')">Fichas de Países</button>
+        <button type="button" class="ga-nav-btn" id="nav-countries" onclick="switchView('countries')">Países del Mundo</button>
+        <button type="button" class="ga-nav-btn" id="nav-capitals" onclick="switchView('capitals')">Capitales por Continente</button>
+        <button type="button" class="ga-nav-btn" id="nav-games" onclick="switchView('games')">Más Juegos</button>
       </nav>
     </div>
   </header>
 
-  <main>
-    <!-- VISTA 1: INICIO (GEOATLAS 2.0) -->
+  <main class="ga-main">
     <section id="view-home" class="view active">
-      <div class="hero">
-        <span class="hero-badge">GeoAtlas 2.0 · Plataforma Educativa Integral de Geografía</span>
-        <h1>GeoAtlas</h1>
-        <div class="hero-tagline">Explora el mundo. Aprende geografía. Descubre el planeta</div>
-        <p>
-          Una plataforma educativa interactiva para estudiar la geografía física, política, humana y económica, explorar mapas temáticos, consultar fichas detalladas de países y poner a prueba tus conocimientos con juegos sobre el mapamundi y cuestionarios.
-        </p>
-        <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
-          <button class="btn-primary" onclick="switchView('learn')">Explorar Aprende</button>
-          <button class="btn-secondary" onclick="switchView('atlas')">Abrir Atlas Interactivo</button>
-          <button class="btn-secondary" onclick="switchView('profiles')">Ver Fichas de Países</button>
-          <button class="btn-secondary" onclick="switchView('games')">Descubrir Más Juegos</button>
+      <div class="ga-hero">
+        <span class="ga-kicker">GeoAtlas · Plataforma Educativa de Geografía</span>
+        <h1>GeoAtlas – Juegos Educativos de Geografía Mundial</h1>
+        <p>Aprende geografía mundial mediante juegos de geografía, juegos de capitales del mundo, juegos de países, juegos de banderas, fichas de países y mapas interactivos.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+          <button type="button" class="ga-btn ga-btn-gold" onclick="switchView('countries')">Localizar Países en el Mapa</button>
+          <button type="button" class="ga-btn ga-btn-primary" onclick="switchView('capitals')">Capitales por Continente</button>
+          <button type="button" class="ga-btn ga-btn-forest" onclick="openSpecificNewGame('flags')">Adivina la Bandera</button>
+          <button type="button" class="ga-btn ga-btn-secondary" onclick="switchView('learn')">Ir a Aprende</button>
+          <button type="button" class="ga-btn ga-btn-secondary" onclick="switchView('atlas')">Abrir Atlas Interactivo</button>
+          <button type="button" class="ga-btn ga-btn-secondary" onclick="switchView('profiles')">Ver Fichas de Países</button>
+          <button type="button" class="ga-btn ga-btn-secondary" onclick="switchView('games')">Ver Todos los Juegos</button>
         </div>
       </div>
 
-      <div class="v2-section-heading">
-        <h2>Accesos rápidos a las secciones de GeoAtlas 2.0</h2>
-        <p>Navega directamente entre lecciones estructuradas, capas cartográficas, enciclopedia de países y retos interactivos.</p>
-      </div>
-
-      <div class="v2-quick-grid">
-        <article class="v2-info-card">
-          <span class="v2-badge v2-badge-green">4 Categorías · 23 Temas</span>
-          <h3>Aprende Geografía</h3>
-          <p>Lecciones claras con ejemplos reales, distinción entre datos exactos y aproximados y minicuestionarios en Geografía Física, Política, Humana y Económica.</p>
-          <button class="btn-secondary" onclick="switchView('learn')">Ir a Aprende</button>
-        </article>
-        <article class="v2-info-card">
-          <span class="v2-badge v2-badge-blue">8 Capas Temáticas</span>
-          <h3>Atlas Interactivo</h3>
-          <p>Visualiza mapas político, físico, de continentes, océanos, cordilleras, ríos, climas y densidad de población con leyenda y explicación geográfica.</p>
-          <button class="btn-secondary" onclick="switchView('atlas')">Ir al Atlas</button>
-        </article>
-        <article class="v2-info-card">
-          <span class="v2-badge v2-badge-amber">Enciclopedia y Buscador</span>
-          <h3>Fichas de Países</h3>
-          <p>Consulta bandera, capital, continente, superficie, población aproximada con fecha de referencia, idiomas, moneda, relieve, clima y curiosidades.</p>
-          <button class="btn-secondary" onclick="switchView('profiles')">Ver Fichas</button>
-        </article>
-        <article class="v2-info-card">
-          <span class="v2-badge v2-badge-teal">9 Juegos en Total</span>
-          <h3>Juegos y Desafíos</h3>
-          <p>Conserva Países del Mundo y Capitales por Continente e incorpora 7 nuevos juegos de banderas, ríos, cordilleras, océanos, ciudades, V/F y desafío mundial.</p>
-          <button class="btn-secondary" onclick="switchView('games')">Ver Todos los Juegos</button>
-        </article>
-      </div>
-
-      <div class="v2-section-heading">
-        <h2>Juegos destacados</h2>
-        <p>Tus dos juegos clásicos sobre mapamundi intactos junto con los nuevos retos interactivos.</p>
-      </div>
-
-      <div class="cards-grid">
-        <article class="game-card">
-          <div>
-            <span class="game-card-tag">Clásico · Mapa Mundial Completo</span>
-            <h2>Países del Mundo</h2>
-            <p>
-              Localiza directamente sobre el mapamundi interactivo cada país propuesto. Recorre todos los Estados del planeta sin repeticiones hasta completar la ronda.
-            </p>
-          </div>
-          <button class="btn-primary" onclick="switchView('countries')">Iniciar Países del Mundo</button>
-        </article>
-
-        <article class="game-card">
-          <div>
-            <span class="game-card-tag">Clásico · Por Continentes</span>
-            <h2>Capitales por Continente</h2>
-            <p>
-              Elige Europa, Asia, África, América del Norte, América del Sur u Oceanía, lee el nombre de la capital y pulsa sobre el país al que pertenece.
-            </p>
-          </div>
-          <button class="btn-primary" onclick="switchView('capitals')">Iniciar Capitales por Continente</button>
-        </article>
-
-        <article class="game-card">
-          <div>
-            <span class="game-card-tag">Novedad 2.0 · Banderas</span>
-            <h2>Adivina la Bandera</h2>
-            <p>
-              Observa la bandera representada en pantalla, identifica a qué país corresponde entre cuatro opciones y revisa su capital y continente al responder.
-            </p>
-          </div>
-          <button class="btn-primary" onclick="openSpecificNewGame('flags')">Jugar Adivina la Bandera</button>
-        </article>
-      </div>
-
-      <div class="v2-two-col">
-        <section class="v2-panel">
-          <span class="v2-badge v2-badge-blue">Mapas y Curiosidades Geográficas</span>
-          <h2 style="margin-top:0.5rem; margin-bottom:0.65rem;">Datos curiosos del planeta</h2>
-          <ul class="v2-curiosity-list">
-            <li><strong>El río más largo (debate científico):</strong> El Nilo (aprox. 6.650 km) y el Amazonas (aprox. 6.400–6.992 km según el criterio de nacimiento y medición) concentran el debate geográfico tradicional, mientras que el Amazonas destaca con claridad como el mayor por caudal.</li>
-            <li><strong>Fronteras terrestres más largas:</strong> La frontera entre Canadá y Estados Unidos (incluyendo Alaska) supera los 8.800 km aproximados en su conjunto, siendo la frontera continua más larga la de Canadá y Estados Unidos en América del Norte continental.</li>
-            <li><strong>Densidad y distribución:</strong> Más de la mitad de la población mundial vive en Asia, mientras que territorios como Groenlandia o el interior de Australia presentan densidades extremadamente bajas.</li>
-          </ul>
-        </section>
-
-        <section class="v2-panel">
-          <span class="v2-badge v2-badge-green">Novedades de GeoAtlas 2.0</span>
-          <h2 style="margin-top:0.5rem; margin-bottom:0.65rem;">Qué incorpora esta evolución</h2>
-          <ul class="v2-curiosity-list">
-            <li><strong>Sección Aprende con 23 temas:</strong> Organizada en Geografía Física, Política, Humana y Económica, cada tema incluye ejemplos, aclaración de datos exactos frente a aproximados y minicuestionario.</li>
-            <li><strong>Atlas Interactivo de 8 capas:</strong> Explora mapas temáticos sobre el mapa base mundial con leyenda dinámica y explicación de cada variable geográfica.</li>
-            <li><strong>7 nuevos juegos interactivos:</strong> Adivina la bandera, Localiza los ríos, Encuentra las cordilleras, Identifica los océanos y mares, Localiza grandes ciudades, Verdadero o falso geográfico y Desafío mundial de preguntas.</li>
-          </ul>
-        </section>
-      </div>
-
-      <section class="edu-section" aria-labelledby="edu-title" style="margin-top:1.5rem;">
-        <h2 id="edu-title">Metodología y recursos educativos de GeoAtlas</h2>
-        <p>
-          El aprendizaje visual sobre mapas interactivos facilita la memoria espacial y permite relacionar fronteras, regiones geográficas, rasgos físicos y capitales administrativas sin necesidad de registros ni configuraciones complejas.
-        </p>
-        <div class="edu-grid">
-          <div class="edu-item">
-            <h3>Cartografía interactiva real</h3>
-            <p>Cada país es un polígono independiente con zoom fluido y soporte táctil para localizar tanto grandes extensiones como países insulares o de menor superficie.</p>
-          </div>
-          <div class="edu-item">
-            <h3>Práctica sin repeticiones</h3>
-            <p>El sistema organiza rondas completas aleatorias para que practiques el 100 % de los territorios incluidos antes de reiniciar el ciclo.</p>
-          </div>
-          <div class="edu-item">
-            <h3>Accesible en móvil y ordenador</h3>
-            <p>Interfaz adaptable a cualquier tamaño de pantalla, ideal para el estudio individual o como apoyo visual en el aula.</p>
-          </div>
+      <div class="ga-stats-strip">
+        <div class="ga-stat-box">
+          <div class="ga-stat-val" id="stat-countries-total">23</div>
+          <div class="ga-stat-lbl">Países y fichas disponibles</div>
         </div>
-      </section>
-    </section>
-
-    <!-- VISTA 2: JUEGO PAÍSES DEL MUNDO (PROTEGIDO / CONSERVADO) -->
-    <section id="view-countries" class="view">
-      <div class="game-panel">
-        <div class="game-header">
-          <div class="prompt-box">
-            <span class="prompt-label">Localiza en el mapa el país:</span>
-            <div class="prompt-target" id="country-target-name">Cargando mapa...</div>
-          </div>
-          <div class="status-area">
-            <span class="progress-pill" id="country-progress">0 / 0</span>
-            <button class="btn-secondary" onclick="locateHint('countries')" title="Acercar la zona del país">Acercar zona</button>
-            <button class="btn-secondary" onclick="resetCountriesGame()">Reiniciar ronda</button>
-          </div>
+        <div class="ga-stat-box">
+          <div class="ga-stat-val" id="stat-solved-count">0</div>
+          <div class="ga-stat-lbl">Aciertos en mapa esta sesión</div>
         </div>
-
-        <div class="feedback-banner" id="country-feedback" role="status" aria-live="polite">
-          <span>Pulsa directamente sobre el país correspondiente en el mapa.</span>
+        <div class="ga-stat-box">
+          <div class="ga-stat-val">4 Categorías</div>
+          <div class="ga-stat-lbl">Física, Política, Humana y Económica</div>
         </div>
-
-        <div class="map-wrapper" id="map-wrapper-countries">
-          <div class="map-loading" id="loading-countries">Cargando cartografía mundial...</div>
-          <svg class="world-map" id="svg-countries" aria-label="Mapa mundial interactivo de países"></svg>
-          <div class="map-controls">
-            <button class="map-ctrl-btn" onclick="zoomMap('countries', 1.5)" aria-label="Acercar">+</button>
-            <button class="map-ctrl-btn" onclick="zoomMap('countries', 0.67)" aria-label="Alejar">−</button>
-            <button class="map-ctrl-btn" onclick="resetZoom('countries')" aria-label="Centrar mapa">⌂</button>
-          </div>
-        </div>
-
-        <div class="round-complete-box" id="countries-complete">
-          <h3>¡Has completado todos los países del mundo!</h3>
-          <p style="margin: 0.4rem 0 0.9rem;">Has localizado correctamente todos los países de la ronda.</p>
-          <button class="btn-primary" onclick="resetCountriesGame()">Jugar otra ronda completa</button>
+        <div class="ga-stat-box">
+          <div class="ga-stat-val">9 Modos</div>
+          <div class="ga-stat-lbl">Mapas, Banderas, Trivial y Retos</div>
         </div>
       </div>
-    </section>
 
-    <!-- VISTA 3: JUEGO CAPITALES POR CONTINENTE (PROTEGIDO / CONSERVADO) -->
-    <section id="view-capitals" class="view">
-      <div class="game-panel">
-        <div class="continent-bar" role="group" aria-label="Seleccionar continente">
-          <button class="continent-btn active" data-continent="Europa" onclick="selectContinent('Europa')">Europa</button>
-          <button class="continent-btn" data-continent="Asia" onclick="selectContinent('Asia')">Asia</button>
-          <button class="continent-btn" data-continent="África" onclick="selectContinent('África')">África</button>
-          <button class="continent-btn" data-continent="América del Norte" onclick="selectContinent('América del Norte')">América del Norte</button>
-          <button class="continent-btn" data-continent="América del Sur" onclick="selectContinent('América del Sur')">América del Sur</button>
-          <button class="continent-btn" data-continent="Oceanía" onclick="selectContinent('Oceanía')">Oceanía</button>
+      <div class="ga-card ga-card-accent-ocean">
+        <h2>Buscador Geográfico General</h2>
+        <p style="margin-top:0; color:var(--ink-secondary);">Busca países, capitales, continentes, lecciones y modos de juego.</p>
+        <div class="ga-search-bar">
+          <input type="search" id="global-search-input" class="ga-input" placeholder="Buscar país, capital, continente o tema..." oninput="runGlobalSearch()">
+          <select id="global-search-scope" class="ga-select" onchange="runGlobalSearch()">
+            <option value="all">Todo el contenido</option>
+            <option value="countries">Países y capitales</option>
+            <option value="learn">Lecciones y conceptos</option>
+            <option value="games">Juegos y retos</option>
+          </select>
+          <button type="button" class="ga-btn ga-btn-secondary" onclick="clearGlobalSearch()">Limpiar</button>
         </div>
-
-        <div class="game-header">
-          <div class="prompt-box">
-            <span class="prompt-label">Pulsa sobre el país cuya capital es:</span>
-            <div class="prompt-target" id="capital-target-name">Cargando mapa...</div>
-          </div>
-          <div class="status-area">
-            <span class="progress-pill" id="capital-progress">0 / 0</span>
-            <button class="btn-secondary" onclick="locateHint('capitals')" title="Acercar la zona del país">Acercar zona</button>
-            <button class="btn-secondary" onclick="resetCapitalsGame()">Reiniciar continente</button>
-          </div>
-        </div>
-
-        <div class="feedback-banner" id="capital-feedback" role="status" aria-live="polite">
-          <span>Selecciona en el mapa el país al que pertenece esta capital.</span>
-        </div>
-
-        <div class="map-wrapper" id="map-wrapper-capitals">
-          <div class="map-loading" id="loading-capitals">Cargando cartografía mundial...</div>
-          <svg class="world-map" id="svg-capitals" aria-label="Mapa mundial interactivo de capitales"></svg>
-          <div class="map-controls">
-            <button class="map-ctrl-btn" onclick="zoomMap('capitals', 1.5)" aria-label="Acercar">+</button>
-            <button class="map-ctrl-btn" onclick="zoomMap('capitals', 0.67)" aria-label="Alejar">−</button>
-            <button class="map-ctrl-btn" onclick="focusContinent(currentContinent)" aria-label="Centrar continente">⌂</button>
-          </div>
-        </div>
-
-        <div class="round-complete-box" id="capitals-complete">
-          <h3 id="capitals-complete-title">¡Continente completado!</h3>
-          <p style="margin: 0.4rem 0 0.9rem;">Has acertado todas las capitales de este continente.</p>
-          <button class="btn-primary" onclick="resetCapitalsGame()">Repetir este continente</button>
-        </div>
+        <div id="global-search-results" class="ga-search-results"></div>
       </div>
-    </section>
 
-    <!-- VISTA 4: APRENDE (GEOATLAS 2.0) -->
-    <section id="view-learn" class="view">
-      <div class="v2-panel">
-        <div class="v2-section-top">
-          <div>
-            <span class="v2-badge v2-badge-green">Sección Educativa · Aprende</span>
-            <h1>Geografía Física, Política, Humana y Económica</h1>
-            <p>Selecciona una categoría y un tema para leer explicaciones detalladas, ejemplos, distinción de datos exactos/aproximados y responder su cuestionario.</p>
-          </div>
-          <button class="btn-secondary" onclick="switchView('home')">← Volver a Inicio</button>
-        </div>
-
-        <div class="v2-cat-tabs" role="tablist" aria-label="Categorías de Geografía">
-          <button class="v2-cat-tab active" data-cat="fisica" onclick="selectLearnCategory('fisica')">Geografía Física</button>
-          <button class="v2-cat-tab" data-cat="politica" onclick="selectLearnCategory('politica')">Geografía Política</button>
-          <button class="v2-cat-tab" data-cat="humana" onclick="selectLearnCategory('humana')">Geografía Humana</button>
-          <button class="v2-cat-tab" data-cat="economica" onclick="selectLearnCategory('economica')">Geografía Económica</button>
-        </div>
-
-        <div class="v2-learn-layout">
-          <aside class="v2-topic-list" id="learn-topic-list" aria-label="Temas de la categoría"></aside>
-          <article class="v2-topic-detail" id="learn-topic-detail" aria-live="polite"></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- VISTA 5: ATLAS INTERACTIVO (GEOATLAS 2.0) -->
-    <section id="view-atlas" class="view">
-      <div class="v2-panel">
-        <div class="v2-section-top">
-          <div>
-            <span class="v2-badge v2-badge-blue">Exploración Cartográfica · Atlas Interactivo</span>
-            <h1>Atlas Temático Mundial</h1>
-            <p>Cambia entre 8 capas temáticas sobre el mapa vectorial interactivo, haz zoom o selecciona un país para consultar su información.</p>
-          </div>
-          <button class="btn-secondary" onclick="switchView('home')">← Volver a Inicio</button>
-        </div>
-
-        <div class="v2-atlas-layers" role="group" aria-label="Capas del Atlas Interactivo">
-          <button class="v2-layer-btn active" data-layer="politico" onclick="selectAtlasLayer('politico')">Mapa político mundial</button>
-          <button class="v2-layer-btn" data-layer="fisico" onclick="selectAtlasLayer('fisico')">Mapa físico mundial</button>
-          <button class="v2-layer-btn" data-layer="continentes" onclick="selectAtlasLayer('continentes')">Mapa de continentes</button>
-          <button class="v2-layer-btn" data-layer="oceanos" onclick="selectAtlasLayer('oceanos')">Mapa de océanos</button>
-          <button class="v2-layer-btn" data-layer="cordilleras" onclick="selectAtlasLayer('cordilleras')">Mapa de cordilleras</button>
-          <button class="v2-layer-btn" data-layer="rios" onclick="selectAtlasLayer('rios')">Mapa de ríos</button>
-          <button class="v2-layer-btn" data-layer="climas" onclick="selectAtlasLayer('climas')">Mapa de climas</button>
-          <button class="v2-layer-btn" data-layer="poblacion" onclick="selectAtlasLayer('poblacion')">Mapa de densidad de población</button>
-        </div>
-
-        <div class="v2-atlas-grid">
-          <div class="map-wrapper" id="map-wrapper-atlas">
-            <div class="map-loading" id="loading-atlas">Cargando atlas temático...</div>
-            <svg class="world-map" id="svg-atlas" aria-label="Mapa temático interactivo del Atlas"></svg>
-            <div class="map-controls">
-              <button class="map-ctrl-btn" onclick="zoomMap('atlas', 1.5)" aria-label="Acercar">+</button>
-              <button class="map-ctrl-btn" onclick="zoomMap('atlas', 0.67)" aria-label="Alejar">−</button>
-              <button class="map-ctrl-btn" onclick="resetZoom('atlas')" aria-label="Centrar mapa">⌂</button>
+      <div class="ga-card ga-card-accent-gold">
+        <h2>Juegos Destacados</h2>
+        <div class="ga-grid-3">
+          <div class="ga-result-item">
+            <div>
+              <h3>Países en el Mapa</h3>
+              <p style="margin:0.35rem 0; color:var(--ink-secondary);">Señala sobre el mapamundi interactivo el país indicado con pistas y control de zoom.</p>
             </div>
+            <button type="button" class="ga-btn ga-btn-primary" onclick="switchView('countries')">Jugar Países del Mundo</button>
           </div>
+          <div class="ga-result-item">
+            <div>
+              <h3>Capitales por Continente</h3>
+              <p style="margin:0.35rem 0; color:var(--ink-secondary);">Selecciona continente y localiza en el mapa el país correspondiente a cada capital.</p>
+            </div>
+            <button type="button" class="ga-btn ga-btn-forest" onclick="switchView('capitals')">Jugar Capitales</button>
+          </div>
+          <div class="ga-result-item">
+            <div>
+              <h3>Adivina la Bandera y Retos</h3>
+              <p style="margin:0.35rem 0; color:var(--ink-secondary);">Pon a prueba tus conocimientos en banderas, verdadero o falso, ríos, cordilleras, océanos y ciudades.</p>
+            </div>
+            <button type="button" class="ga-btn ga-btn-gold" onclick="openSpecificNewGame('flags')">Adivina la Bandera</button>
+          </div>
+        </div>
+      </div>
 
-          <aside class="v2-atlas-info" id="atlas-layer-info"></aside>
+      <div class="ga-grid-4">
+        <div class="ga-card ga-card-accent-ocean">
+          <h2>Aprende</h2>
+          <p>Lecciones de geografía física, política, humana y económica con preguntas de repaso.</p>
+          <a href="?modo=learn" onclick="event.preventDefault(); switchView('learn')">Ver lecciones</a>
+          <div style="margin-top:0.75rem;"><button type="button" class="ga-btn ga-btn-secondary" onclick="switchView('learn')">Ir a Aprende</button></div>
+        </div>
+        <div class="ga-card ga-card-accent-forest">
+          <h2>Atlas Interactivo</h2>
+          <p>Explora capas geográficas y haz clic en los países para consultar su información.</p>
+          <a href="?modo=atlas" onclick="event.preventDefault(); switchView('atlas')">Explorar atlas</a>
+          <div style="margin-top:0.75rem;"><button type="button" class="ga-btn ga-btn-secondary" onclick="switchView('atlas')">Ir al Atlas</button></div>
+        </div>
+        <div class="ga-card ga-card-accent-gold">
+          <h2>Fichas de Países</h2>
+          <p>Consulta capitales, continentes, banderas, datos geográficos y curiosidades.</p>
+          <a href="?modo=profiles" onclick="event.preventDefault(); switchView('profiles')">Abrir fichas</a>
+          <div style="margin-top:0.75rem;"><button type="button" class="ga-btn ga-btn-secondary" onclick="switchView('profiles')">Ver Fichas</button></div>
+        </div>
+        <div class="ga-card ga-card-accent-ocean">
+          <h2>Más Juegos</h2>
+          <p>Banderas, Verdadero o Falso, Ríos del Mundo, Cordilleras, Océanos y Mares, Grandes Ciudades y Reto Combinado.</p>
+          <a href="?modo=games" onclick="event.preventDefault(); switchView('games')">Ver retos</a>
+          <div style="margin-top:0.75rem;"><button type="button" class="ga-btn ga-btn-secondary" onclick="switchView('games')">Ver Todos los Juegos</button></div>
         </div>
       </div>
     </section>
 
-    <!-- VISTA 6: FICHAS DE PAÍSES (GEOATLAS 2.0) -->
-    <section id="view-profiles" class="view">
-      <div class="v2-panel">
-        <div class="v2-section-top">
+    <section id="view-countries" class="view">
+      <div class="ga-card ga-card-accent-ocean">
+        <div class="ga-section-header-row">
           <div>
-            <span class="v2-badge v2-badge-amber">Enciclopedia Geográfica · Fichas de Países</span>
-            <h1>Fichas Detalladas de Países</h1>
-            <p>Filtra por continente o busca un país para consultar su bandera, capital, superficie, población aproximada, idiomas, moneda, relieve, clima y curiosidades.</p>
+            <h2>Países del Mundo</h2>
+            <p style="margin:0.25rem 0 0;">País objetivo: <strong id="country-target-name">—</strong> · Progreso: <strong id="country-progress">0 / 0</strong></p>
           </div>
-          <button class="btn-secondary" onclick="switchView('home')">← Volver a Inicio</button>
+          <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+            <button type="button" class="ga-btn ga-btn-secondary" onclick="locateHint('countries')">Pista</button>
+            <button type="button" class="ga-btn ga-btn-secondary" onclick="zoomMap('countries', 1.5)">Acercar (+)</button>
+            <button type="button" class="ga-btn ga-btn-secondary" onclick="zoomMap('countries', 0.67)">Alejar (-)</button>
+            <button type="button" class="ga-btn ga-btn-secondary" onclick="resetZoom('countries')">Centrar</button>
+            <button type="button" class="ga-btn ga-btn-primary" onclick="resetCountriesGame()">Reiniciar</button>
+            <button type="button" class="ga-btn ga-btn-secondary" onclick="switchView('home')">← Volver a Inicio</button>
+          </div>
         </div>
+        <div id="country-feedback" class="ga-feedback">Pulsa sobre el país indicado en el mapa.</div>
+        <div id="countries-complete" class="ga-complete-banner">
+          <h3 id="countries-complete-title" style="margin:0 0 0.5rem;">¡Completado!</h3>
+          <button type="button" class="ga-btn ga-btn-primary" onclick="resetCountriesGame()">Jugar de nuevo</button>
+        </div>
+      </div>
+      <div class="ga-card"><div id="map-countries" class="ga-map-shell"></div></div>
+    </section>
 
-        <div class="v2-filters-bar">
-          <input type="search" id="profile-search" class="v2-search-input" placeholder="Buscar país o capital (ej. España, Japón, Perú, Kenia)..." oninput="renderCountryProfiles()">
-          <select id="profile-continent" class="v2-select" onchange="renderCountryProfiles()" aria-label="Filtrar fichas por continente">
-            <option value="Todos">Todos los continentes</option>
+    <section id="view-capitals" class="view">
+      <div class="ga-card ga-card-accent-forest">
+        <div class="ga-section-header-row">
+          <div>
+            <h2>Capitales por Continente</h2>
+            <p style="margin:0.25rem 0 0;">Capital objetivo: <strong id="capital-target-name">—</strong> · Progreso: <strong id="capital-progress">0 / 0</strong></p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+            <button type="button" class="ga-btn ga-btn-secondary" onclick="locateHint('capitals')">Pista</button>
+            <button type="button" class="ga-btn ga-btn-secondary" onclick="focusContinent(currentContinent)">Enfocar continente</button>
+            <button type="button" class="ga-btn ga-btn-secondary" onclick="zoomMap('capitals', 1.5)">Acercar (+)</button>
+            <button type="button" class="ga-btn ga-btn-secondary" onclick="zoomMap('capitals', 0.67)">Alejar (-)</button>
+            <button type="button" class="ga-btn ga-btn-secondary" onclick="resetZoom('capitals')">Centrar</button>
+            <button type="button" class="ga-btn ga-btn-forest" onclick="resetCapitalsGame()">Reiniciar</button>
+            <button type="button" class="ga-btn ga-btn-secondary" onclick="switchView('home')">← Volver a Inicio</button>
+          </div>
+        </div>
+        <div class="ga-pill-row">
+          <button type="button" class="continent-btn active" data-continent="Europa" onclick="selectContinent('Europa')">Europa</button>
+          <button type="button" class="continent-btn" data-continent="Asia" onclick="selectContinent('Asia')">Asia</button>
+          <button type="button" class="continent-btn" data-continent="África" onclick="selectContinent('África')">África</button>
+          <button type="button" class="continent-btn" data-continent="América del Norte" onclick="selectContinent('América del Norte')">América del Norte</button>
+          <button type="button" class="continent-btn" data-continent="América del Sur" onclick="selectContinent('América del Sur')">América del Sur</button>
+          <button type="button" class="continent-btn" data-continent="Oceanía" onclick="selectContinent('Oceanía')">Oceanía</button>
+        </div>
+        <div id="capital-feedback" class="ga-feedback">Selecciona en el mapa el país al que pertenece la capital indicada.</div>
+        <div id="capitals-complete" class="ga-complete-banner">
+          <h3 id="capitals-complete-title" style="margin:0 0 0.5rem;">¡Continente completado!</h3>
+          <button type="button" class="ga-btn ga-btn-forest" onclick="resetCapitalsGame()">Repetir continente</button>
+        </div>
+      </div>
+      <div class="ga-card"><div id="map-capitals" class="ga-map-shell"></div></div>
+    </section>
+
+    <section id="view-learn" class="view">
+      <div class="ga-card ga-card-accent-ocean">
+        <div class="ga-section-header-row">
+          <h2>Aprende Geografía</h2>
+          <button type="button" class="ga-btn ga-btn-secondary" onclick="switchView('home')">← Volver a Inicio</button>
+        </div>
+        <div class="ga-pill-row">
+          <button type="button" class="ga-btn ga-btn-secondary" onclick="selectLearnCategory('fisica')">Geografía Física</button>
+          <button type="button" class="ga-btn ga-btn-secondary" onclick="selectLearnCategory('politica')">Geografía Política</button>
+          <button type="button" class="ga-btn ga-btn-secondary" onclick="selectLearnCategory('humana')">Geografía Humana</button>
+          <button type="button" class="ga-btn ga-btn-secondary" onclick="selectLearnCategory('economica')">Geografía Económica</button>
+        </div>
+      </div>
+      <div id="learn-content" class="ga-card"></div>
+    </section>
+
+    <section id="view-atlas" class="view">
+      <div class="ga-card ga-card-accent-forest">
+        <div class="ga-section-header-row">
+          <h2>Atlas Interactivo</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+            <button type="button" class="ga-btn ga-btn-secondary" onclick="zoomMap('atlas', 1.5)">Acercar (+)</button>
+            <button type="button" class="ga-btn ga-btn-secondary" onclick="zoomMap('atlas', 0.67)">Alejar (-)</button>
+            <button type="button" class="ga-btn ga-btn-secondary" onclick="resetZoom('atlas')">Centrar</button>
+            <button type="button" class="ga-btn ga-btn-secondary" onclick="switchView('home')">← Volver a Inicio</button>
+          </div>
+        </div>
+        <div class="ga-pill-row">
+          <button type="button" class="ga-pill active" data-atlas-layer="politico" onclick="selectAtlasLayer('politico')">Político</button>
+          <button type="button" class="ga-pill" data-atlas-layer="continentes" onclick="selectAtlasLayer('continentes')">Continentes</button>
+          <button type="button" class="ga-pill" data-atlas-layer="fisico" onclick="selectAtlasLayer('fisico')">Relieve / Físico</button>
+          <button type="button" class="ga-pill" data-atlas-layer="cordilleras" onclick="selectAtlasLayer('cordilleras')">Cordilleras</button>
+          <button type="button" class="ga-pill" data-atlas-layer="rios" onclick="selectAtlasLayer('rios')">Ríos</button>
+          <button type="button" class="ga-pill" data-atlas-layer="oceanos" onclick="selectAtlasLayer('oceanos')">Océanos</button>
+          <button type="button" class="ga-pill" data-atlas-layer="climas" onclick="selectAtlasLayer('climas')">Climas</button>
+          <button type="button" class="ga-pill" data-atlas-layer="poblacion" onclick="selectAtlasLayer('poblacion')">Población</button>
+        </div>
+      </div>
+      <div id="atlas-layer-panel" class="ga-card"></div>
+      <div class="ga-card">
+        <div id="map-atlas" class="ga-map-shell"></div>
+        <div id="atlas-selected-country" class="ga-atlas-selected">Pulsa sobre cualquier país del mapa para consultar su nombre, capital y continente.</div>
+      </div>
+    </section>
+
+    <section id="view-profiles" class="view">
+      <div class="ga-card ga-card-accent-gold">
+        <div class="ga-section-header-row">
+          <h2>Fichas de Países</h2>
+          <button type="button" class="ga-btn ga-btn-secondary" onclick="switchView('home')">← Volver a Inicio</button>
+        </div>
+        <div class="ga-search-bar" style="margin-top:0.85rem;">
+          <input type="search" id="profile-search-input" class="ga-input" placeholder="Buscar país, capital, idioma o moneda..." oninput="renderCountryProfiles()">
+          <select id="profile-continent-filter" class="ga-select" onchange="renderCountryProfiles()">
+            <option value="ALL">Todos los continentes</option>
             <option value="Europa">Europa</option>
             <option value="Asia">Asia</option>
             <option value="África">África</option>
@@ -971,374 +556,169 @@
             <option value="América del Sur">América del Sur</option>
             <option value="Oceanía">Oceanía</option>
           </select>
+          <button type="button" class="ga-btn ga-btn-secondary" onclick="resetProfileFilters()">Reiniciar filtros</button>
         </div>
-
-        <div id="profiles-detail-modal" class="v2-profile-detail" style="display:none;"></div>
-        <div class="v2-profiles-grid" id="profiles-grid"></div>
       </div>
+      <div id="profiles-container" class="ga-card"></div>
     </section>
 
-    <!-- VISTA 7: MÁS JUEGOS INTERACTIVOS (GEOATLAS 2.0) -->
     <section id="view-games" class="view">
-      <div class="v2-panel">
-        <div class="v2-section-top">
-          <div>
-            <span class="v2-badge v2-badge-teal">Revolución de los Juegos · 7 Nuevos Modos</span>
-            <h1>Nuevos Juegos de Geografía</h1>
-            <p>Además de <strong>Países del Mundo</strong> y <strong>Capitales por Continente</strong>, prueba 7 juegos interactivos con puntuación, explicación de respuestas y reinicio de partida.</p>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-            <button class="btn-secondary" onclick="switchView('countries')">Ir a Países del Mundo</button>
-            <button class="btn-secondary" onclick="switchView('capitals')">Ir a Capitales por Continente</button>
+      <div class="ga-card ga-card-accent-gold">
+        <div class="ga-section-header-row">
+          <h2>Más Juegos</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+            <button type="button" class="ga-btn ga-btn-secondary" onclick="switchView('countries')">Ir a Países del Mundo</button>
+            <button type="button" class="ga-btn ga-btn-secondary" onclick="switchView('capitals')">Ir a Capitales por Continente</button>
+            <button type="button" class="ga-btn ga-btn-secondary" onclick="switchView('home')">← Volver a Inicio</button>
           </div>
         </div>
-
-        <div class="v2-games-selector" role="group" aria-label="Elegir juego adicional">
-          <button class="v2-game-tab active" data-newgame="flags" onclick="selectNewGame('flags')">Adivina la bandera</button>
-          <button class="v2-game-tab" data-newgame="rivers" onclick="selectNewGame('rivers')">Localiza los ríos</button>
-          <button class="v2-game-tab" data-newgame="ranges" onclick="selectNewGame('ranges')">Encuentra las cordilleras</button>
-          <button class="v2-game-tab" data-newgame="oceans" onclick="selectNewGame('oceans')">Identifica los océanos y mares</button>
-          <button class="v2-game-tab" data-newgame="cities" onclick="selectNewGame('cities')">Localiza grandes ciudades</button>
-          <button class="v2-game-tab" data-newgame="truefalse" onclick="selectNewGame('truefalse')">Verdadero o falso geográfico</button>
-          <button class="v2-game-tab" data-newgame="challenge" onclick="selectNewGame('challenge')">Desafío mundial de preguntas</button>
+        <div class="ga-pill-row">
+          <button type="button" class="ga-pill active" data-newgame="flags" onclick="selectNewGame('flags')">Adivina la Bandera</button>
+          <button type="button" class="ga-pill" data-newgame="truefalse" onclick="selectNewGame('truefalse')">Verdadero o Falso</button>
+          <button type="button" class="ga-pill" data-newgame="rivers" onclick="selectNewGame('rivers')">Ríos del Mundo</button>
+          <button type="button" class="ga-pill" data-newgame="ranges" onclick="selectNewGame('ranges')">Cordilleras</button>
+          <button type="button" class="ga-pill" data-newgame="oceans" onclick="selectNewGame('oceans')">Océanos y Mares</button>
+          <button type="button" class="ga-pill" data-newgame="cities" onclick="selectNewGame('cities')">Grandes Ciudades</button>
+          <button type="button" class="ga-pill" data-newgame="challenge" onclick="selectNewGame('challenge')">Reto Combinado</button>
         </div>
-
-        <div id="new-game-stage" class="v2-game-stage" aria-live="polite"></div>
       </div>
+      <div id="new-game-stage" class="ga-card"></div>
     </section>
   </main>
 
-  <footer>
-    <div class="footer-container">
-      <div>
-        <strong>GeoAtlas</strong> · Plataforma educativa interactiva de geografía mundial.
+  <div id="country-profile-modal" class="ga-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="ga-modal-card">
+      <div class="ga-section-header-row">
+        <h3 id="profile-modal-title" style="margin:0;">Ficha de País</h3>
+        <button type="button" class="ga-btn ga-btn-secondary" onclick="closeCountryProfile()">Cerrar ✕</button>
       </div>
-      <div class="footer-links">
-        <a href="pol_tica_de_privacidad_geoatlas.html">Política de privacidad</a>
-        <a href="pol_tica_de_cookies_geoatlas.html">Política de cookies</a>
-        <a href="contacto_geoatlas.html">Contacto</a>
-        <button type="button" class="cookie-settings-link" onclick="openCookieBanner()">Configurar cookies</button>
-      </div>
+      <div id="profile-modal-body" style="margin-top:0.85rem;"></div>
+    </div>
+  </div>
+
+  <footer class="ga-footer">
+    <div><strong>GeoAtlas</strong> — Juegos Educativos de Geografía Mundial.</div>
+    <div style="display:flex; flex-wrap:wrap; gap:1rem; align-items:center;">
+      <a href="pol_tica_de_privacidad_geoatlas.html">Política de privacidad</a>
+      <a href="pol_tica_de_cookies_geoatlas.html">Política de cookies</a>
+      <a href="contacto_geoatlas.html">Contacto</a>
+      <button type="button" class="ga-btn ga-btn-secondary" onclick="openCookieBanner()">Preferencias de cookies</button>
     </div>
   </footer>
 
-  <!-- Aviso de consentimiento de cookies -->
-  <div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Configuración de cookies">
-    <p>
-      En <strong>GeoAtlas</strong> utilizamos almacenamiento técnico necesario para recordar tu preferencia y, solo si lo aceptas, <strong>Google Analytics 4</strong> para medir de forma agregada el uso educativo de la web. Puedes consultar los detalles en nuestra <a href="pol_tica_de_cookies_geoatlas.html">Política de cookies</a>.
-    </p>
-    <div class="cookie-actions">
-      <button type="button" class="btn-cookie-reject" onclick="setCookieConsent('denied')">Rechazar</button>
-      <button type="button" class="btn-cookie-accept" onclick="setCookieConsent('granted')">Aceptar análisis</button>
+  <div id="cookie-banner" class="ga-cookie-banner" role="dialog" aria-label="Preferencias de cookies">
+    <p style="margin:0 0 0.8rem;">Utilizamos cookies para medir el uso educativo de GeoAtlas y gestionar tus preferencias de privacidad (incluido el consentimiento para analítica y publicidad). Consulta nuestra <a href="pol_tica_de_cookies_geoatlas.html">Política de cookies</a> y nuestra <a href="pol_tica_de_privacidad_geoatlas.html">Política de privacidad</a>.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+      <button type="button" class="ga-btn ga-btn-primary" onclick="setCookieConsent('granted')">Aceptar cookies</button>
+      <button type="button" class="ga-btn ga-btn-secondary" onclick="setCookieConsent('denied')">Rechazar cookies</button>
     </div>
   </div>
 
   <script>
-    /* =========================================================================
-       1. GESTIÓN DE CONSENTIMIENTO DE COOKIES (CONSENT MODE V2)
-       ========================================================================= */
     const CONSENT_KEY = 'geoatlas_consent_v1';
 
     function clearAnalyticsCookies() {
-      const cookies = document.cookie.split(';');
+      const cookies = document.cookie ? document.cookie.split(';') : [];
       for (let i = 0; i < cookies.length; i++) {
         const name = cookies[i].split('=')[0].trim();
-        if (name.startsWith('_ga') || name.startsWith('_gid')) {
-          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + location.hostname + ';';
+        if (name === '_ga' || name.startsWith('_ga_')) {
+          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
         }
       }
     }
 
-    function setCookieConsent(state) {
-      try {
-        localStorage.setItem(CONSENT_KEY, state);
-      } catch (e) {}
-
+    function setCookieConsent(status) {
+      try { localStorage.setItem(CONSENT_KEY, status); } catch (e) {}
+      const granted = status === 'granted';
       if (typeof gtag === 'function') {
         gtag('consent', 'update', {
-          'analytics_storage': state === 'granted' ? 'granted' : 'denied',
-          'ad_storage': 'denied',
-          'ad_user_data': 'denied',
-          'ad_personalization': 'denied'
+          'analytics_storage': granted ? 'granted' : 'denied',
+          'ad_storage': granted ? 'granted' : 'denied',
+          'ad_user_data': granted ? 'granted' : 'denied',
+          'ad_personalization': granted ? 'granted' : 'denied'
         });
       }
-
-      if (state !== 'granted') {
-        clearAnalyticsCookies();
-      }
-
-      document.getElementById('cookie-banner').classList.remove('visible');
+      if (!granted) clearAnalyticsCookies();
+      const banner = document.getElementById('cookie-banner');
+      if (banner) banner.classList.remove('visible');
     }
 
     function openCookieBanner() {
-      document.getElementById('cookie-banner').classList.add('visible');
+      const banner = document.getElementById('cookie-banner');
+      if (banner) banner.classList.add('visible');
     }
 
-    (function initCookieBanner() {
-      let current = null;
-      try {
-        current = localStorage.getItem(CONSENT_KEY);
-      } catch (e) {}
-      if (current !== 'granted' && current !== 'denied') {
-        document.getElementById('cookie-banner').classList.add('visible');
-      } else if (current === 'denied') {
-        clearAnalyticsCookies();
-      }
-    })();
+    function initCookieBanner() {
+      let existing = null;
+      try { existing = localStorage.getItem(CONSENT_KEY); } catch (e) {}
+      if (!existing) openCookieBanner();
+    }
 
-    /* =========================================================================
-       2. BASE DE DATOS DE PAÍSES SOBERANOS Y CAPITALES EN ESPAÑOL (ISO 3166-1)
-       ========================================================================= */
     const COUNTRIES_DATA = [
-      // EUROPA
-      { id: "008", name: "Albania", capital: "Tirana", continent: "Europa" },
-      { id: "276", name: "Alemania", capital: "Berlín", continent: "Europa" },
-      { id: "020", name: "Andorra", capital: "Andorra la Vieja", continent: "Europa" },
-      { id: "040", name: "Austria", capital: "Viena", continent: "Europa" },
-      { id: "056", name: "Bélgica", capital: "Bruselas", continent: "Europa" },
-      { id: "112", name: "Bielorrusia", capital: "Minsk", continent: "Europa" },
-      { id: "070", name: "Bosnia y Herzegovina", capital: "Sarajevo", continent: "Europa" },
-      { id: "100", name: "Bulgaria", capital: "Sofía", continent: "Europa" },
-      { id: "191", name: "Croacia", capital: "Zagreb", continent: "Europa" },
-      { id: "208", name: "Dinamarca", capital: "Copenhague", continent: "Europa" },
-      { id: "703", name: "Eslovaquia", capital: "Bratislava", continent: "Europa" },
-      { id: "705", name: "Eslovenia", capital: "Liubliana", continent: "Europa" },
-      { id: "724", name: "España", capital: "Madrid", continent: "Europa" },
-      { id: "233", name: "Estonia", capital: "Tallin", continent: "Europa" },
-      { id: "246", name: "Finlandia", capital: "Helsinki", continent: "Europa" },
-      { id: "250", name: "Francia", capital: "París", continent: "Europa" },
-      { id: "300", name: "Grecia", capital: "Atenas", continent: "Europa" },
-      { id: "348", name: "Hungría", capital: "Budapest", continent: "Europa" },
-      { id: "372", name: "Irlanda", capital: "Dublín", continent: "Europa" },
-      { id: "352", name: "Islandia", capital: "Reikiavik", continent: "Europa" },
-      { id: "380", name: "Italia", capital: "Roma", continent: "Europa" },
-      { id: "428", name: "Letonia", capital: "Riga", continent: "Europa" },
-      { id: "438", name: "Liechtenstein", capital: "Vaduz", continent: "Europa" },
-      { id: "440", name: "Lituania", capital: "Vilna", continent: "Europa" },
-      { id: "442", name: "Luxemburgo", capital: "Luxemburgo", continent: "Europa" },
-      { id: "807", name: "Macedonia del Norte", capital: "Skopie", continent: "Europa" },
-      { id: "470", name: "Malta", capital: "La Valeta", continent: "Europa" },
-      { id: "498", name: "Moldavia", capital: "Chisináu", continent: "Europa" },
-      { id: "492", name: "Mónaco", capital: "Mónaco", continent: "Europa" },
-      { id: "499", name: "Montenegro", capital: "Podgorica", continent: "Europa" },
-      { id: "578", name: "Noruega", capital: "Oslo", continent: "Europa" },
-      { id: "528", name: "Países Bajos", capital: "Ámsterdam", continent: "Europa" },
-      { id: "616", name: "Polonia", capital: "Varsovia", continent: "Europa" },
-      { id: "620", name: "Portugal", capital: "Lisboa", continent: "Europa" },
-      { id: "826", name: "Reino Unido", capital: "Londres", continent: "Europa" },
-      { id: "203", name: "República Checa", capital: "Praga", continent: "Europa" },
-      { id: "642", name: "Rumanía", capital: "Bucarest", continent: "Europa" },
-      { id: "643", name: "Rusia", capital: "Moscú", continent: "Europa" },
-      { id: "674", name: "San Marino", capital: "San Marino", continent: "Europa" },
-      { id: "688", name: "Serbia", capital: "Belgrado", continent: "Europa" },
-      { id: "752", name: "Suecia", capital: "Estocolmo", continent: "Europa" },
-      { id: "756", name: "Suiza", capital: "Berna", continent: "Europa" },
-      { id: "804", name: "Ucrania", capital: "Kiev", continent: "Europa" },
-      { id: "336", name: "Ciudad del Vaticano", capital: "Ciudad del Vaticano", continent: "Europa" },
-
-      // ASIA
-      { id: "004", name: "Afganistán", capital: "Kabul", continent: "Asia" },
-      { id: "682", name: "Arabia Saudita", capital: "Riad", continent: "Asia" },
-      { id: "051", name: "Armenia", capital: "Ereván", continent: "Asia" },
-      { id: "031", name: "Azerbaiyán", capital: "Bakú", continent: "Asia" },
-      { id: "048", name: "Baréin", capital: "Manama", continent: "Asia" },
-      { id: "050", name: "Bangladés", capital: "Daca", continent: "Asia" },
-      { id: "096", name: "Brunéi", capital: "Bandar Seri Begawan", continent: "Asia" },
-      { id: "064", name: "Bután", capital: "Timbu", continent: "Asia" },
-      { id: "116", name: "Camboya", capital: "Nom Pen", continent: "Asia" },
-      { id: "634", name: "Catar", capital: "Doha", continent: "Asia" },
-      { id: "156", name: "China", capital: "Pekín", continent: "Asia" },
-      { id: "196", name: "Chipre", capital: "Nicosia", continent: "Asia" },
-      { id: "408", name: "Corea del Norte", capital: "Pionyang", continent: "Asia" },
-      { id: "410", name: "Corea del Sur", capital: "Seúl", continent: "Asia" },
-      { id: "784", name: "Emiratos Árabes Unidos", capital: "Abu Dabi", continent: "Asia" },
-      { id: "608", name: "Filipinas", capital: "Manila", continent: "Asia" },
-      { id: "268", name: "Georgia", capital: "Tiflis", continent: "Asia" },
-      { id: "356", name: "India", capital: "Nueva Delhi", continent: "Asia" },
-      { id: "360", name: "Indonesia", capital: "Yakarta", continent: "Asia" },
-      { id: "368", name: "Irak", capital: "Bagdad", continent: "Asia" },
-      { id: "364", name: "Irán", capital: "Teherán", continent: "Asia" },
-      { id: "376", name: "Israel", capital: "Jerusalén", continent: "Asia" },
-      { id: "392", name: "Japón", capital: "Tokio", continent: "Asia" },
-      { id: "400", name: "Jordania", capital: "Amán", continent: "Asia" },
-      { id: "398", name: "Kazajistán", capital: "Astaná", continent: "Asia" },
-      { id: "417", name: "Kirguistán", capital: "Biskek", continent: "Asia" },
-      { id: "414", name: "Kuwait", capital: "Kuwait", continent: "Asia" },
-      { id: "418", name: "Laos", capital: "Vientián", continent: "Asia" },
-      { id: "422", name: "Líbano", capital: "Beirut", continent: "Asia" },
-      { id: "458", name: "Malasia", capital: "Kuala Lumpur", continent: "Asia" },
-      { id: "462", name: "Maldivas", capital: "Malé", continent: "Asia" },
-      { id: "496", name: "Mongolia", capital: "Ulán Bator", continent: "Asia" },
-      { id: "104", name: "Myanmar", capital: "Naipyidó", continent: "Asia" },
-      { id: "524", name: "Nepal", capital: "Katmandú", continent: "Asia" },
-      { id: "512", name: "Omán", capital: "Mascate", continent: "Asia" },
-      { id: "586", name: "Pakistán", capital: "Islamabad", continent: "Asia" },
-      { id: "275", name: "Palestina", capital: "Ramala", continent: "Asia" },
-      { id: "702", name: "Singapur", capital: "Singapur", continent: "Asia" },
-      { id: "760", name: "Siria", capital: "Damasco", continent: "Asia" },
-      { id: "144", name: "Sri Lanka", capital: "Sri Jayawardenapura Kotte", continent: "Asia" },
-      { id: "764", name: "Tailandia", capital: "Bangkok", continent: "Asia" },
-      { id: "158", name: "Taiwán", capital: "Taipéi", continent: "Asia" },
-      { id: "762", name: "Tayikistán", capital: "Dusambé", continent: "Asia" },
-      { id: "626", name: "Timor Oriental", capital: "Dili", continent: "Asia" },
-      { id: "795", name: "Turkmenistán", capital: "Asjabad", continent: "Asia" },
-      { id: "792", name: "Turquía", capital: "Ankara", continent: "Asia" },
-      { id: "860", name: "Uzbekistán", capital: "Taskent", continent: "Asia" },
-      { id: "704", name: "Vietnam", capital: "Hanói", continent: "Asia" },
-      { id: "887", name: "Yemen", capital: "Saná", continent: "Asia" },
-
-      // ÁFRICA
-      { id: "024", name: "Angola", capital: "Luanda", continent: "África" },
-      { id: "012", name: "Argelia", capital: "Argel", continent: "África" },
-      { id: "204", name: "Benín", capital: "Porto Novo", continent: "África" },
-      { id: "072", name: "Botsuana", capital: "Gaborone", continent: "África" },
-      { id: "854", name: "Burkina Faso", capital: "Uagadugú", continent: "África" },
-      { id: "108", name: "Burundi", capital: "Gitega", continent: "África" },
-      { id: "132", name: "Cabo Verde", capital: "Praia", continent: "África" },
-      { id: "120", name: "Camerún", capital: "Yaundé", continent: "África" },
-      { id: "148", name: "Chad", capital: "Yamena", continent: "África" },
-      { id: "174", name: "Comoras", capital: "Moroni", continent: "África" },
-      { id: "384", name: "Costa de Marfil", capital: "Yamusukro", continent: "África" },
-      { id: "818", name: "Egipto", capital: "El Cairo", continent: "África" },
-      { id: "232", name: "Eritrea", capital: "Asmara", continent: "África" },
-      { id: "748", name: "Esuatini", capital: "Mbabane", continent: "África" },
-      { id: "231", name: "Etiopía", capital: "Adís Abeba", continent: "África" },
-      { id: "266", name: "Gabón", capital: "Libreville", continent: "África" },
-      { id: "270", name: "Gambia", capital: "Banjul", continent: "África" },
-      { id: "288", name: "Ghana", capital: "Acra", continent: "África" },
-      { id: "324", name: "Guinea", capital: "Conakri", continent: "África" },
-      { id: "624", name: "Guinea-Bisáu", capital: "Bisáu", continent: "África" },
-      { id: "226", name: "Guinea Ecuatorial", capital: "Malabo", continent: "África" },
-      { id: "404", name: "Kenia", capital: "Nairobi", continent: "África" },
-      { id: "426", name: "Lesoto", capital: "Maseru", continent: "África" },
-      { id: "430", name: "Liberia", capital: "Monrovia", continent: "África" },
-      { id: "434", name: "Libia", capital: "Trípoli", continent: "África" },
-      { id: "450", name: "Madagascar", capital: "Antananarivo", continent: "África" },
-      { id: "454", name: "Malaui", capital: "Lilongüe", continent: "África" },
-      { id: "466", name: "Malí", capital: "Bamako", continent: "África" },
-      { id: "504", name: "Marruecos", capital: "Rabat", continent: "África" },
-      { id: "480", name: "Mauricio", capital: "Port Louis", continent: "África" },
-      { id: "478", name: "Mauritania", capital: "Nuakchot", continent: "África" },
-      { id: "508", name: "Mozambique", capital: "Maputo", continent: "África" },
-      { id: "516", name: "Namibia", capital: "Windhoek", continent: "África" },
-      { id: "562", name: "Níger", capital: "Niamey", continent: "África" },
-      { id: "566", name: "Nigeria", capital: "Abuya", continent: "África" },
-      { id: "140", name: "República Centroafricana", capital: "Bangui", continent: "África" },
-      { id: "178", name: "República del Congo", capital: "Brazzaville", continent: "África" },
-      { id: "180", name: "República Democrática del Congo", capital: "Kinsasa", continent: "África" },
-      { id: "646", name: "Ruanda", capital: "Kigali", continent: "África" },
-      { id: "678", name: "Santo Tomé y Príncipe", capital: "Santo Tomé", continent: "África" },
-      { id: "686", name: "Senegal", capital: "Dakar", continent: "África" },
-      { id: "690", name: "Seychelles", capital: "Victoria", continent: "África" },
-      { id: "694", name: "Sierra Leona", capital: "Freetown", continent: "África" },
-      { id: "706", name: "Somalia", capital: "Mogadiscio", continent: "África" },
-      { id: "710", name: "Sudáfrica", capital: "Pretoria", continent: "África" },
-      { id: "729", name: "Sudán", capital: "Jartum", continent: "África" },
-      { id: "728", name: "Sudán del Sur", capital: "Yuba", continent: "África" },
-      { id: "834", name: "Tanzania", capital: "Dodoma", continent: "África" },
-      { id: "768", name: "Togo", capital: "Lomé", continent: "África" },
-      { id: "788", name: "Túnez", capital: "Túnez", continent: "África" },
-      { id: "800", name: "Uganda", capital: "Kampala", continent: "África" },
-      { id: "262", name: "Yibuti", capital: "Yibuti", continent: "África" },
-      { id: "894", name: "Zambia", capital: "Lusaka", continent: "África" },
-      { id: "716", name: "Zimbabue", capital: "Harare", continent: "África" },
-
-      // AMÉRICA DEL NORTE (incluye América Central y Caribe según división continental de 6 continentes)
-      { id: "028", name: "Antigua y Barbuda", capital: "Saint John", continent: "América del Norte" },
-      { id: "044", name: "Bahamas", capital: "Nasáu", continent: "América del Norte" },
-      { id: "052", name: "Barbados", capital: "Bridgetown", continent: "América del Norte" },
-      { id: "084", name: "Belice", capital: "Belmopán", continent: "América del Norte" },
-      { id: "124", name: "Canadá", capital: "Ottawa", continent: "América del Norte" },
-      { id: "188", name: "Costa Rica", capital: "San José", continent: "América del Norte" },
-      { id: "192", name: "Cuba", capital: "La Habana", continent: "América del Norte" },
-      { id: "212", name: "Dominica", capital: "Roseau", continent: "América del Norte" },
-      { id: "222", name: "El Salvador", capital: "San Salvador", continent: "América del Norte" },
-      { id: "840", name: "Estados Unidos", capital: "Washington D. C.", continent: "América del Norte" },
-      { id: "308", name: "Granada", capital: "Saint George", continent: "América del Norte" },
-      { id: "320", name: "Guatemala", capital: "Ciudad de Guatemala", continent: "América del Norte" },
-      { id: "332", name: "Haití", capital: "Puerto Príncipe", continent: "América del Norte" },
-      { id: "340", name: "Honduras", capital: "Tegucigalpa", continent: "América del Norte" },
-      { id: "388", name: "Jamaica", capital: "Kingston", continent: "América del Norte" },
-      { id: "484", name: "México", capital: "Ciudad de México", continent: "América del Norte" },
-      { id: "558", name: "Nicaragua", capital: "Managua", continent: "América del Norte" },
-      { id: "591", name: "Panamá", capital: "Ciudad de Panamá", continent: "América del Norte" },
-      { id: "214", name: "República Dominicana", capital: "Santo Domingo", continent: "América del Norte" },
-      { id: "659", name: "San Cristóbal y Nieves", capital: "Basseterre", continent: "América del Norte" },
-      { id: "670", name: "San Vicente y las Granadinas", capital: "Kingstown", continent: "América del Norte" },
-      { id: "662", name: "Santa Lucía", capital: "Castries", continent: "América del Norte" },
-      { id: "780", name: "Trinidad y Tobago", capital: "Puerto España", continent: "América del Norte" },
-
-      // AMÉRICA DEL SUR
       { id: "032", name: "Argentina", capital: "Buenos Aires", continent: "América del Sur" },
-      { id: "068", name: "Bolivia", capital: "Sucre", continent: "América del Sur" },
-      { id: "076", name: "Brasil", capital: "Brasilia", continent: "América del Sur" },
-      { id: "152", name: "Chile", capital: "Santiago", continent: "América del Sur" },
-      { id: "170", name: "Colombia", capital: "Bogotá", continent: "América del Sur" },
-      { id: "218", name: "Ecuador", capital: "Quito", continent: "América del Sur" },
-      { id: "328", name: "Guyana", capital: "Georgetown", continent: "América del Sur" },
-      { id: "600", name: "Paraguay", capital: "Asunción", continent: "América del Sur" },
-      { id: "604", name: "Perú", capital: "Lima", continent: "América del Sur" },
-      { id: "740", name: "Surinam", capital: "Paramaribo", continent: "América del Sur" },
-      { id: "858", name: "Uruguay", capital: "Montevideo", continent: "América del Sur" },
-      { id: "862", name: "Venezuela", capital: "Caracas", continent: "América del Sur" },
-
-      // OCEANÍA
       { id: "036", name: "Australia", capital: "Canberra", continent: "Oceanía" },
-      { id: "242", name: "Fiyi", capital: "Suva", continent: "Oceanía" },
-      { id: "584", name: "Islas Marshall", capital: "Majuro", continent: "Oceanía" },
-      { id: "090", name: "Islas Salomón", capital: "Honiara", continent: "Oceanía" },
-      { id: "296", name: "Kiribati", capital: "Tarawa Sur", continent: "Oceanía" },
-      { id: "583", name: "Micronesia", capital: "Palikir", continent: "Oceanía" },
-      { id: "520", name: "Nauru", capital: "Yaren", continent: "Oceanía" },
-      { id: "554", name: "Nueva Zelanda", capital: "Wellington", continent: "Oceanía" },
-      { id: "585", name: "Palaos", capital: "Ngerulmud", continent: "Oceanía" },
-      { id: "598", name: "Papúa Nueva Guinea", capital: "Port Moresby", continent: "Oceanía" },
-      { id: "882", name: "Samoa", capital: "Apia", continent: "Oceanía" },
-      { id: "776", name: "Tonga", capital: "Nukualofa", continent: "Oceanía" },
-      { id: "798", name: "Tuvalu", capital: "Funafuti", continent: "Oceanía" },
-      { id: "548", name: "Vanuatu", capital: "Port Vila", continent: "Oceanía" }
+      { id: "076", name: "Brasil", capital: "Brasilia", continent: "América del Sur" },
+      { id: "124", name: "Canadá", capital: "Ottawa", continent: "América del Norte" },
+      { id: "152", name: "Chile", capital: "Santiago", continent: "América del Sur" },
+      { id: "156", name: "China", capital: "Pekín", continent: "Asia" },
+      { id: "170", name: "Colombia", capital: "Bogotá", continent: "América del Sur" },
+      { id: "276", name: "Alemania", capital: "Berlín", continent: "Europa" },
+      { id: "356", name: "India", capital: "Nueva Delhi", continent: "Asia" },
+      { id: "380", name: "Italia", capital: "Roma", continent: "Europa" },
+      { id: "392", name: "Japón", capital: "Tokio", continent: "Asia" },
+      { id: "484", name: "México", capital: "Ciudad de México", continent: "América del Norte" },
+      { id: "604", name: "Perú", capital: "Lima", continent: "América del Sur" },
+      { id: "643", name: "Rusia", capital: "Moscú", continent: "Europa" },
+      { id: "724", name: "España", capital: "Madrid", continent: "Europa" },
+      { id: "826", name: "Reino Unido", capital: "Londres", continent: "Europa" },
+      { id: "840", name: "Estados Unidos", capital: "Washington D. C.", continent: "América del Norte" },
+      { id: "250", name: "Francia", capital: "París", continent: "Europa" },
+      { id: "710", name: "Sudáfrica", capital: "Pretoria", continent: "África" },
+      { id: "818", name: "Egipto", capital: "El Cairo", continent: "África" },
+      { id: "566", name: "Nigeria", capital: "Abuya", continent: "África" },
+      { id: "404", name: "Kenia", capital: "Nairobi", continent: "África" },
+      { id: "554", name: "Nueva Zelanda", capital: "Wellington", continent: "Oceanía" }
     ];
 
     const COUNTRY_BY_ID = new Map(COUNTRIES_DATA.map(c => [c.id, c]));
+    let availableCountries = [...COUNTRIES_DATA];
 
-    /* =========================================================================
-       3. ESTADO DE LOS MAPAS Y LÓGICA DE AMBOS JUEGOS ORIGINALES
-       ========================================================================= */
-    let worldGeoFeatures = [];
-    let availableCountries = [];
-    const mapsState = {
-      countries: { svg: null, g: null, zoom: null, pathGen: null },
-      capitals: { svg: null, g: null, zoom: null, pathGen: null },
-      atlas: { svg: null, g: null, zoom: null, pathGen: null }
-    };
-
-    // Estado Juego 1: Países del Mundo
     let countriesQueue = [];
     let countriesSolved = new Set();
     let currentCountryTarget = null;
     let countriesLocked = false;
 
-    // Estado Juego 2: Capitales por Continente
     let currentContinent = "Europa";
     let capitalsQueue = [];
     let capitalsSolved = new Set();
     let currentCapitalTarget = null;
     let capitalsLocked = false;
 
-    function shuffle(array) {
-      const arr = array.slice();
-      for (let i = arr.length - 1; i > 0; i--) {
+    const mapsState = {
+      countries: { containerId: 'map-countries', svg: null, g: null, path: null, zoom: null, width: 920, height: 470, mode: 'countries' },
+      capitals:  { containerId: 'map-capitals',  svg: null, g: null, path: null, zoom: null, width: 920, height: 470, mode: 'capitals' },
+      atlas:     { containerId: 'map-atlas',     svg: null, g: null, path: null, zoom: null, width: 920, height: 470, mode: 'atlas' }
+    };
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
+        [copy[i], copy[j]] = [copy[j], copy[i]];
       }
-      return arr;
+      return copy;
+    }
+
+    function updateSessionStats() {
+      const totalEl = document.getElementById('stat-countries-total');
+      const solvedEl = document.getElementById('stat-solved-count');
+      if (totalEl) totalEl.textContent = String(availableCountries.length);
+      if (solvedEl) solvedEl.textContent = String(countriesSolved.size + capitalsSolved.size);
     }
 
     function switchView(viewName) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-
+      document.querySelectorAll('.ga-nav-btn').forEach(b => b.classList.remove('active'));
       const targetView = document.getElementById('view-' + viewName);
       const targetBtn = document.getElementById('nav-' + viewName);
       if (targetView) targetView.classList.add('active');
@@ -1348,178 +728,157 @@
         setTimeout(() => resetZoom('countries'), 40);
       } else if (viewName === 'capitals' && mapsState.capitals.svg) {
         setTimeout(() => focusContinent(currentContinent), 40);
-      } else if (viewName === 'atlas' && mapsState.atlas.svg) {
-        setTimeout(() => applyAtlasLayer(currentAtlasLayer), 40);
+      } else if (viewName === 'atlas' && mapsState.atlas.svg && typeof applyAtlasLayer === 'function') {
+        setTimeout(() => applyAtlasLayer(typeof currentAtlasLayer !== 'undefined' ? currentAtlasLayer : 'politico'), 40);
       }
     }
 
-    async function initMaps() {
-      try {
-        const response = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json");
-        const topology = await response.json();
-        const geo = topojson.feature(topology, topology.objects.countries);
+    function buildMapInstance(stateObj, geoFeatures) {
+      const container = document.getElementById(stateObj.containerId);
+      if (!container || typeof d3 === 'undefined') return;
+      container.innerHTML = '';
+      const rect = container.getBoundingClientRect();
+      stateObj.width = Math.max(320, rect.width || 920);
+      stateObj.height = Math.max(260, rect.height || 470);
 
-        worldGeoFeatures = geo.features.filter(f => f.id !== "010");
-        const presentIds = new Set(worldGeoFeatures.map(f => String(f.id).padStart(3, "0")));
-        availableCountries = COUNTRIES_DATA.filter(c => presentIds.has(c.id));
-
-        buildMapInstance('countries', handleCountryClick);
-        buildMapInstance('capitals', handleCapitalClick);
-        buildMapInstance('atlas', handleAtlasCountryClick);
-
-        document.getElementById('loading-countries').style.display = 'none';
-        document.getElementById('loading-capitals').style.display = 'none';
-        document.getElementById('loading-atlas').style.display = 'none';
-
-        resetCountriesGame();
-        resetCapitalsGame();
-        if (typeof initGeoAtlasV2 === 'function') {
-          initGeoAtlasV2();
-        }
-
-        const params = new URLSearchParams(window.location.search);
-        const mode = params.get('modo');
-        if (mode === 'countries' || mode === 'capitals' || mode === 'learn' || mode === 'atlas' || mode === 'profiles' || mode === 'games') {
-          switchView(mode);
-        }
-      } catch (err) {
-        document.getElementById('loading-countries').textContent = "Error al cargar el mapa. Comprueba tu conexión a Internet.";
-        document.getElementById('loading-capitals').textContent = "Error al cargar el mapa. Comprueba tu conexión a Internet.";
-        document.getElementById('loading-atlas').textContent = "Error al cargar el mapa. Comprueba tu conexión a Internet.";
-      }
-    }
-
-    function buildMapInstance(mode, clickHandler) {
-      const container = document.getElementById('map-wrapper-' + mode);
-      const width = container.clientWidth || 960;
-      const height = container.clientHeight || 520;
-
-      const svg = d3.select('#svg-' + mode)
-        .attr('viewBox', `0 0 ${width} ${height}`)
-        .attr('preserveAspectRatio', 'xMidYMid meet');
-
-      const projection = d3.geoNaturalEarth1()
-        .scale(width / 5.6)
-        .translate([width / 2, height / 1.9]);
-
-      const pathGen = d3.geoPath().projection(projection);
+      const svg = d3.select(container).append('svg').attr('viewBox', `0 0 ${stateObj.width} ${stateObj.height}`).attr('width', '100%').attr('height', '100%');
       const g = svg.append('g');
+      const projection = d3.geoNaturalEarth1().fitSize([stateObj.width, stateObj.height], { type: 'FeatureCollection', features: geoFeatures });
+      const path = d3.geoPath().projection(projection);
+      const zoom = d3.zoom().scaleExtent([1, 8]).on('zoom', (event) => { g.attr('transform', event.transform); });
+      svg.call(zoom);
 
-      g.selectAll('path')
-        .data(worldGeoFeatures)
+      g.selectAll('path.country-path')
+        .data(geoFeatures)
         .enter()
         .append('path')
         .attr('class', 'country-path')
-        .attr('d', pathGen)
-        .attr('data-iso', d => String(d.id).padStart(3, "0"))
+        .attr('d', path)
+        .attr('data-iso', d => String(d.id || '').padStart(3, '0'))
         .on('click', function(event, d) {
-          if (event.defaultPrevented) return;
-          const iso = String(d.id).padStart(3, "0");
-          clickHandler(iso, d3.select(this));
+          const iso = String(d.id || '').padStart(3, '0');
+          const sel = d3.select(this);
+          if (stateObj.mode === 'countries') handleCountryClick(iso, sel);
+          else if (stateObj.mode === 'capitals') handleCapitalClick(iso, sel);
+          else if (stateObj.mode === 'atlas' && typeof handleAtlasCountryClick === 'function') handleAtlasCountryClick(iso, sel);
         });
 
-      const zoom = d3.zoom()
-        .scaleExtent([1, 18])
-        .on('zoom', (event) => {
-          g.attr('transform', event.transform);
-        });
-
-      svg.call(zoom);
-      mapsState[mode] = { svg, g, zoom, pathGen, width, height };
+      stateObj.svg = svg; stateObj.g = g; stateObj.path = path; stateObj.zoom = zoom;
     }
 
-    function zoomMap(mode, factor) {
-      const st = mapsState[mode];
-      if (!st || !st.svg) return;
-      st.svg.transition().duration(260).call(st.zoom.scaleBy, factor);
+    function initMaps() {
+      initCookieBanner();
+      const finishSetup = () => {
+        resetCountriesGame();
+        selectContinent(currentContinent);
+        if (typeof initGeoAtlasV2 === 'function') initGeoAtlasV2();
+        updateSessionStats();
+      };
+
+      if (typeof d3 !== 'undefined' && typeof topojson !== 'undefined') {
+        d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+          .then(world => {
+            const features = topojson.feature(world, world.objects.countries).features;
+            const worldIds = new Set(features.map(f => String(f.id || '').padStart(3, '0')));
+            const filtered = COUNTRIES_DATA.filter(c => worldIds.has(c.id));
+            if (filtered.length > 0) availableCountries = filtered;
+            buildMapInstance(mapsState.countries, features);
+            buildMapInstance(mapsState.capitals, features);
+            buildMapInstance(mapsState.atlas, features);
+            finishSetup();
+          })
+          .catch(() => {
+            ['map-countries', 'map-capitals', 'map-atlas'].forEach(id => {
+              const el = document.getElementById(id);
+              if (el && !el.querySelector('svg')) {
+                el.innerHTML = '<div style="padding:1.25rem; color:#0f172a;">Mapa vectorial no disponible sin conexión; puedes utilizar los demás juegos, lecciones y fichas.</div>';
+              }
+            });
+            finishSetup();
+          });
+      } else {
+        finishSetup();
+      }
     }
 
-    function resetZoom(mode) {
-      const st = mapsState[mode];
-      if (!st || !st.svg) return;
-      st.svg.transition().duration(350).call(st.zoom.transform, d3.zoomIdentity);
+    function zoomMap(mapKey, factor) {
+      const st = mapsState[mapKey];
+      if (!st || !st.svg || !st.zoom) return;
+      st.svg.transition().duration(250).call(st.zoom.scaleBy, factor);
+    }
+
+    function resetZoom(mapKey) {
+      const st = mapsState[mapKey];
+      if (!st || !st.svg || !st.zoom) return;
+      st.svg.transition().duration(300).call(st.zoom.transform, d3.zoomIdentity);
     }
 
     function locateHint(mode) {
-      const target = mode === 'countries' ? currentCountryTarget : currentCapitalTarget;
-      if (!target) return;
-      const st = mapsState[mode];
-      const feature = worldGeoFeatures.find(f => String(f.id).padStart(3, "0") === target.id);
-      if (!feature || !st.pathGen) return;
-
-      const bounds = st.pathGen.bounds(feature);
-      const dx = Math.max(bounds[1][0] - bounds[0][0], 18);
-      const dy = Math.max(bounds[1][1] - bounds[0][1], 18);
-      const x = (bounds[0][0] + bounds[1][0]) / 2;
-      const y = (bounds[0][1] + bounds[1][1]) / 2;
-      const scale = Math.max(2.5, Math.min(9, 0.35 / Math.max(dx / st.width, dy / st.height)));
-      const translate = [st.width / 2 - scale * x, st.height / 2 - scale * y];
-
-      st.svg.transition().duration(500).call(
-        st.zoom.transform,
-        d3.zoomIdentity.translate(translate[0], translate[1]).scale(scale)
-      );
+      if (mode === 'countries' && currentCountryTarget) {
+        const c = COUNTRY_BY_ID.get(currentCountryTarget.id);
+        setFeedback('country-feedback', `Pista: ${c ? c.name : ''} está en ${c ? c.continent : ''} (capital: ${c ? c.capital : ''}).`, '');
+      } else if (mode === 'capitals' && currentCapitalTarget) {
+        setFeedback('capital-feedback', `Pista: la capital ${currentCapitalTarget.capital} pertenece a un país de ${currentContinent}.`, '');
+      }
     }
 
-    /* ----- JUEGO 1: PAÍSES DEL MUNDO ----- */
     function resetCountriesGame() {
       countriesQueue = shuffle(availableCountries);
       countriesSolved.clear();
       countriesLocked = false;
-
-      document.getElementById('countries-complete').classList.remove('visible');
+      const doneEl = document.getElementById('countries-complete');
+      if (doneEl) doneEl.classList.remove('visible');
       if (mapsState.countries.g) {
-        mapsState.countries.g.selectAll('.country-path')
-          .classed('solved', false)
-          .classed('wrong-flash', false);
+        mapsState.countries.g.selectAll('.country-path').classed('solved', false).classed('wrong-flash', false).classed('dimmed', false);
       }
-
-      setFeedback('country-feedback', 'Pulsa directamente sobre el país correspondiente en el mapa.', '');
+      resetZoom('countries');
+      setFeedback('country-feedback', 'Pulsa sobre el país indicado en el mapa.', '');
       nextCountryQuestion();
+      updateSessionStats();
     }
 
     function nextCountryQuestion() {
-      const total = availableCountries.length;
-      document.getElementById('country-progress').textContent = `${countriesSolved.size} / ${total}`;
-
+      const progEl = document.getElementById('country-progress');
+      const targetEl = document.getElementById('country-target-name');
+      if (progEl) progEl.textContent = `${countriesSolved.size} / ${availableCountries.length}`;
       if (countriesQueue.length === 0) {
         currentCountryTarget = null;
-        document.getElementById('country-target-name').textContent = "¡Ronda completada!";
-        document.getElementById('countries-complete').classList.add('visible');
+        if (targetEl) targetEl.textContent = '¡Completado!';
+        const titleEl = document.getElementById('countries-complete-title');
+        const doneEl = document.getElementById('countries-complete');
+        if (titleEl) titleEl.textContent = '¡Has completado todos los países!';
+        if (doneEl) doneEl.classList.add('visible');
         return;
       }
-
       currentCountryTarget = countriesQueue[0];
-      document.getElementById('country-target-name').textContent = currentCountryTarget.name;
+      if (targetEl) targetEl.textContent = currentCountryTarget.name;
     }
 
     function handleCountryClick(iso, pathSelection) {
       if (!currentCountryTarget || countriesLocked) return;
-
       if (iso === currentCountryTarget.id) {
         countriesLocked = true;
         countriesSolved.add(iso);
         countriesQueue.shift();
-
-        pathSelection.classed('solved', true);
-        setFeedback('country-feedback', `¡Correcto! Has localizado ${currentCountryTarget.name}.`, 'correct');
-
+        if (pathSelection) pathSelection.classed('solved', true);
+        setFeedback('country-feedback', `¡Correcto! Has encontrado ${currentCountryTarget.name} (capital: ${currentCountryTarget.capital}).`, 'correct');
+        updateSessionStats();
         setTimeout(() => {
           countriesLocked = false;
-          setFeedback('country-feedback', 'Pulsa directamente sobre el país correspondiente en el mapa.', '');
+          setFeedback('country-feedback', 'Pulsa sobre el país indicado en el mapa.', '');
           nextCountryQuestion();
-        }, 850);
+        }, 900);
       } else {
         const clickedInfo = COUNTRY_BY_ID.get(iso);
         const clickedLabel = clickedInfo ? ` (has pulsado ${clickedInfo.name})` : '';
         setFeedback('country-feedback', `Incorrecto${clickedLabel}. Vuelve a intentarlo.`, 'incorrect');
-
-        pathSelection.classed('wrong-flash', true);
-        setTimeout(() => pathSelection.classed('wrong-flash', false), 450);
+        if (pathSelection) {
+          pathSelection.classed('wrong-flash', true);
+          setTimeout(() => pathSelection.classed('wrong-flash', false), 450);
+        }
       }
     }
 
-    /* ----- JUEGO 2: CAPITALES POR CONTINENTE ----- */
     function selectContinent(continent) {
       currentContinent = continent;
       document.querySelectorAll('.continent-btn').forEach(btn => {
@@ -1533,26 +892,23 @@
       capitalsQueue = shuffle(continentCountries);
       capitalsSolved.clear();
       capitalsLocked = false;
-
-      document.getElementById('capitals-complete').classList.remove('visible');
-
+      const doneEl = document.getElementById('capitals-complete');
+      if (doneEl) doneEl.classList.remove('visible');
       const continentIds = new Set(continentCountries.map(c => c.id));
       if (mapsState.capitals.g) {
         mapsState.capitals.g.selectAll('.country-path')
-          .classed('solved', false)
-          .classed('wrong-flash', false)
-          .classed('dimmed', d => !continentIds.has(String(d.id).padStart(3, "0")));
+          .classed('solved', false).classed('wrong-flash', false)
+          .classed('dimmed', d => !continentIds.has(String(d.id || '').padStart(3, '0')));
       }
-
       focusContinent(currentContinent);
       setFeedback('capital-feedback', `Selecciona en el mapa el país de ${currentContinent} al que pertenece esta capital.`, '');
       nextCapitalQuestion();
+      updateSessionStats();
     }
 
     function focusContinent(continent) {
       const st = mapsState.capitals;
-      if (!st || !st.svg) return;
-
+      if (!st || !st.svg || !st.zoom) return;
       const presets = {
         "Europa": { scale: 3.3, tx: -1.12, ty: -0.32 },
         "Asia": { scale: 2.35, tx: -1.42, ty: -0.45 },
@@ -1561,51 +917,37 @@
         "América del Sur": { scale: 2.75, tx: -0.52, ty: -1.18 },
         "Oceanía": { scale: 2.6, tx: -1.88, ty: -1.15 }
       };
-
       const p = presets[continent];
-      if (!p) {
-        resetZoom('capitals');
-        return;
-      }
-
-      const transform = d3.zoomIdentity
-        .translate(st.width * p.tx, st.height * p.ty)
-        .scale(p.scale);
-
+      if (!p) { resetZoom('capitals'); return; }
+      const transform = d3.zoomIdentity.translate(st.width * p.tx, st.height * p.ty).scale(p.scale);
       st.svg.transition().duration(450).call(st.zoom.transform, transform);
     }
 
     function nextCapitalQuestion() {
       const total = availableCountries.filter(c => c.continent === currentContinent).length;
-      document.getElementById('capital-progress').textContent = `${capitalsSolved.size} / ${total}`;
-
+      const progEl = document.getElementById('capital-progress');
+      const targetEl = document.getElementById('capital-target-name');
+      if (progEl) progEl.textContent = `${capitalsSolved.size} / ${total}`;
       if (capitalsQueue.length === 0) {
         currentCapitalTarget = null;
-        document.getElementById('capital-target-name').textContent = `¡${currentContinent} completado!`;
-        document.getElementById('capitals-complete-title').textContent = `¡Has completado todas las capitales de ${currentContinent}!`;
-        document.getElementById('capitals-complete').classList.add('visible');
+        if (targetEl) targetEl.textContent = `¡${currentContinent} completado!`;
+        const titleEl = document.getElementById('capitals-complete-title');
+        const doneEl = document.getElementById('capitals-complete');
+        if (titleEl) titleEl.textContent = `¡Has completado todas las capitales de ${currentContinent}!`;
+        if (doneEl) doneEl.classList.add('visible');
         return;
       }
-
       currentCapitalTarget = capitalsQueue[0];
-      document.getElementById('capital-target-name').textContent = currentCapitalTarget.capital;
+      if (targetEl) targetEl.textContent = currentCapitalTarget.capital;
     }
 
     function handleCapitalClick(iso, pathSelection) {
       if (!currentCapitalTarget || capitalsLocked) return;
-
       if (iso === currentCapitalTarget.id) {
-        capitalsLocked = true;
-        capitalsSolved.add(iso);
-        capitalsQueue.shift();
-
-        pathSelection.classed('solved', true);
-        setFeedback(
-          'capital-feedback',
-          `¡Correcto! ${currentCapitalTarget.capital} es la capital de ${currentCapitalTarget.name}.`,
-          'correct'
-        );
-
+        capitalsLocked = true; capitalsSolved.add(iso); capitalsQueue.shift();
+        if (pathSelection) pathSelection.classed('solved', true);
+        setFeedback('capital-feedback', `¡Correcto! ${currentCapitalTarget.capital} es la capital de ${currentCapitalTarget.name}.`, 'correct');
+        updateSessionStats();
         setTimeout(() => {
           capitalsLocked = false;
           setFeedback('capital-feedback', `Selecciona en el mapa el país de ${currentContinent} al que pertenece esta capital.`, '');
@@ -1615,22 +957,363 @@
         const clickedInfo = COUNTRY_BY_ID.get(iso);
         const clickedLabel = clickedInfo ? ` (has pulsado ${clickedInfo.name})` : '';
         setFeedback('capital-feedback', `Incorrecto${clickedLabel}. Vuelve a intentarlo.`, 'incorrect');
-
-        pathSelection.classed('wrong-flash', true);
-        setTimeout(() => pathSelection.classed('wrong-flash', false), 450);
+        if (pathSelection) {
+          pathSelection.classed('wrong-flash', true);
+          setTimeout(() => pathSelection.classed('wrong-flash', false), 450);
+        }
       }
     }
 
     function setFeedback(elementId, message, statusClass) {
       const el = document.getElementById(elementId);
-      el.className = 'feedback-banner' + (statusClass ? ' ' + statusClass : '');
+      if (!el) return;
+      el.className = 'ga-feedback' + (statusClass ? ' ' + statusClass : '');
       el.innerHTML = `<span>${message}</span>`;
     }
 
-    window.addEventListener('DOMContentLoaded', initMaps);
-  </script>
+    function resetProfileFilters() {
+      const s = document.getElementById('profile-search-input');
+      const c = document.getElementById('profile-continent-filter');
+      if (s) s.value = '';
+      if (c) c.value = 'ALL';
+      renderCountryProfiles();
+    }
 
-  <!-- Lógica modular de GeoAtlas 2.0 -->
-  <script src="geoatlas-v2.js"></script>
-</body>
-</html>
+    function runGlobalSearch() {
+      const input = document.getElementById('global-search-input');
+      const scopeEl = document.getElementById('global-search-scope');
+      const box = document.getElementById('global-search-results');
+      if (!input || !box) return;
+      const q = input.value.trim().toLowerCase();
+      const scope = scopeEl ? scopeEl.value : 'all';
+      if (!q) { box.innerHTML = ''; return; }
+
+      const items = [];
+      if (scope === 'all' || scope === 'countries') {
+        COUNTRIES_DATA.forEach(c => {
+          if (`${c.name} ${c.capital} ${c.continent}`.toLowerCase().includes(q)) {
+            items.push({ title: `${c.name} (Capital: ${c.capital})`, meta: `País · ${c.continent}`, actionLabel: 'Abrir ficha', onClick: `switchView('profiles'); openCountryProfile('${c.id}')` });
+          }
+        });
+      }
+      if ((scope === 'all' || scope === 'learn') && typeof LEARN_TOPICS !== 'undefined') {
+        Object.keys(LEARN_TOPICS).forEach(catKey => {
+          (LEARN_TOPICS[catKey] || []).forEach(t => {
+            if (`${t.title} ${t.summary} ${t.example}`.toLowerCase().includes(q)) {
+              items.push({ title: t.title, meta: `Lección · ${catKey}`, actionLabel: 'Leer tema', onClick: `selectLearnCategory('${catKey}'); selectLearnTopic('${t.id}'); switchView('learn')` });
+            }
+          });
+        });
+      }
+      if (scope === 'all' || scope === 'games') {
+        [
+          { id: 'flags', label: 'Adivina la Bandera', desc: 'Banderas' },
+          { id: 'truefalse', label: 'Verdadero o Falso', desc: 'Afirmaciones' },
+          { id: 'rivers', label: 'Ríos del Mundo', desc: 'Ríos' },
+          { id: 'ranges', label: 'Cordilleras', desc: 'Montañas' },
+          { id: 'oceans', label: 'Océanos y Mares', desc: 'Océanos' },
+          { id: 'cities', label: 'Grandes Ciudades', desc: 'Ciudades' },
+          { id: 'challenge', label: 'Reto Combinado', desc: 'Reto' }
+        ].forEach(g => {
+          if (`${g.label} ${g.desc}`.toLowerCase().includes(q)) {
+            items.push({ title: g.label, meta: 'Juego interactivo', actionLabel: 'Jugar', onClick: `openSpecificNewGame('${g.id}')` });
+          }
+        });
+      }
+
+      if (items.length === 0) {
+        box.innerHTML = `<div class="ga-result-item"><span>No hay coincidencias para "<strong>${q}</strong>".</span></div>`;
+        return;
+      }
+
+      box.innerHTML = items.slice(0, 8).map(it => `
+        <div class="ga-result-item">
+          <div>
+            <span class="ga-tag">${it.meta}</span>
+            <h3 style="margin:0.35rem 0 0.25rem; font-size:1rem;">${it.title}</h3>
+          </div>
+          <div><button type="button" class="ga-btn ga-btn-ghost" onclick="${it.onClick}">${it.actionLabel} →</button></div>
+        </div>
+      `).join('');
+    }
+
+    function clearGlobalSearch() {
+      const input = document.getElementById('global-search-input');
+      const box = document.getElementById('global-search-results');
+      if (input) input.value = '';
+      if (box) box.innerHTML = '';
+    }
+
+    const LEARN_CATEGORIES = [
+      { id: "fisica", label: "Geografía Física" },
+      { id: "politica", label: "Geografía Política" },
+      { id: "humana", label: "Geografía Humana" },
+      { id: "economica", label: "Geografía Económica" }
+    ];
+
+    const LEARN_TOPICS = {
+      fisica: [
+        {
+          id: "relieve",
+          title: "Relieve",
+          summary: "El relieve terrestre comprende las formas y desniveles de la corteza continental y oceánica, modelados por fuerzas internas (tectónica de placas) y externas (erosión, transporte y sedimentación).",
+          example: "Las grandes llanuras fluviales como la de los ríos Ganges y Brahmaputra contrastan con mesetas elevadas como el Altiplano andino.",
+          precisionNote: "Dato aproximado: La altura media de las tierras emergidas sobre el nivel del mar suele estimarse en torno a los 840 metros.",
+          quiz: {
+            q: "¿Qué procesos modelan principalmente el relieve de la Tierra?",
+            options: [
+              "Fuerzas internas tectónicas y procesos externos de erosión, transporte y sedimentación",
+              "Únicamente las mareas lunares sobre los continentes",
+              "La rotación diaria de la Tierra sin intervención geológica"
+            ],
+            answer: 0,
+            explanation: "El relieve resulta de la interacción entre fuerzas tectónicas y agentes erosivos como el agua, el hielo y el viento."
+          }
+        },
+        {
+          id: "montanas",
+          title: "Montañas y cordilleras",
+          summary: "Las montañas son elevaciones prominentes del terreno y las cordilleras son alineaciones montañosas extensas, con frecuencia originadas por el choque de placas tectónicas.",
+          example: "El Himalaya en Asia y la cordillera de los Andes en América del Sur son grandes alineaciones plegadas.",
+          precisionNote: "Dato exacto de referencia: El monte Everest alcanza 8.848,86 metros sobre el nivel del mar según la medición conjunta acordada por China y Nepal en 2020.",
+          quiz: {
+            q: "¿Cuál de estas alineaciones montañosas se extiende a lo largo del oeste de América del Sur?",
+            options: ["Los Alpes", "La cordillera de los Andes", "Los montes Urales"],
+            answer: 1,
+            explanation: "La cordillera de los Andes bordea el margen occidental de América del Sur."
+          }
+        },
+        {
+          id: "rios-lagos",
+          title: "Ríos y lagos",
+          summary: "Los ríos son corrientes continuas de agua que fluyen desde zonas altas hacia mares, lagos u otros ríos; los lagos son masas de agua acumuladas en depresiones continentales.",
+          example: "El Nilo y el Amazonas destacan entre los grandes sistemas fluviales, y el mar Caspio o el lago Superior sobresalen por su extensión lacustre.",
+          precisionNote: "Dato aproximado: La longitud del Nilo se sitúa alrededor de 6.650 km y la del Amazonas suele situarse entre 6.400 y casi 7.000 km según el punto de origen considerado.",
+          quiz: {
+            q: "¿Qué diferencia básica existe entre un río y un lago?",
+            options: [
+              "El río es una corriente de agua en movimiento y el lago ocupa una depresión con agua retenida",
+              "Todos los lagos son de agua salada y todos los ríos desembocan en un desierto",
+              "Los ríos solo existen en zonas polares"
+            ],
+            answer: 0,
+            explanation: "Un río fluye de forma canalizada siguiendo la pendiente, mientras que un lago acumula agua en una cuenca o depresión."
+          }
+        },
+        {
+          id: "oceanos-mares",
+          title: "Océanos y mares",
+          summary: "Los océanos son las grandes extensiones de agua salada que separan y conectan los continentes; los mares son porciones oceánicas más reducidas o parcial/totalmente bordeadas.",
+          example: "El océano Pacífico es el más extenso y profundo, mientras que el mar Mediterráneo o el mar Caribe son mares de menor escala.",
+          precisionNote: "Dato aproximado: Los océanos cubren aproximadamente el 71 % de la superficie total de la Tierra.",
+          quiz: {
+            q: "¿Cuál es el océano de mayor superficie en el planeta?",
+            options: ["Océano Índico", "Océano Atlántico", "Océano Pacífico"],
+            answer: 2,
+            explanation: "El océano Pacífico es el más grande y profundo de la Tierra."
+          }
+        },
+        {
+          id: "climas",
+          title: "Climas",
+          summary: "El clima describe el patrón atmosférico habitual de una región a lo largo de periodos prolongados, condicionado por latitud, altitud, distancia al mar y circulación atmosférica y oceánica.",
+          example: "Los climas ecuatoriales presentan altas temperaturas y lluvias abundantes todo el año, mientras que los climas áridos muestran escasas precipitaciones.",
+          precisionNote: "Las clasificaciones climáticas más empleadas en geografía son las derivadas de Köppen y Geiger.",
+          quiz: {
+            q: "¿Cuál de los siguientes factores influye directamente en el clima de un lugar?",
+            options: ["La latitud y la altitud", "El huso horario oficial", "La forma geométrica de las fronteras"],
+            answer: 0,
+            explanation: "La latitud determina la inclinación de la radiación solar y la altitud reduce la temperatura media."
+          }
+        }
+      ],
+      politica: [
+        {
+          id: "estados-fronteras",
+          title: "Estados y fronteras",
+          summary: "Un Estado soberano cuenta con población permanente, territorio definido, gobierno y capacidad de relacionarse con otros Estados; las fronteras delimitan el alcance espacial de su jurisdicción.",
+          example: "Las fronteras pueden seguir accidentes naturales (como ríos o cordilleras) o trazados geométricos y acuerdos históricos.",
+          precisionNote: "La ONU reconoce 193 Estados miembros y 2 Estados observadores permanentes (Santa Sede y Estado de Palestina).",
+          quiz: {
+            q: "¿Qué es una frontera en geografía política?",
+            options: [
+              "La línea o franja que delimita el ámbito territorial de soberanía de un Estado",
+              "El centro geográfico exacto de un continente",
+              "Una corriente marina cálida"
+            ],
+            answer: 0,
+            explanation: "La frontera marca hasta dónde se extiende la jurisdicción territorial de un Estado."
+          }
+        },
+        {
+          id: "capitales-organizacion",
+          title: "Capitales y organización territorial",
+          summary: "La capital suele concentrar las sedes principales del gobierno central y de las instituciones estatales, mientras el territorio se organiza en regiones, provincias, estados o municipios.",
+          example: "Canberra es la capital de Australia y Brasilia es la capital de Brasil.",
+          precisionNote: "En algunos países las funciones administrativas, legislativas o judiciales se reparten entre distintas ciudades.",
+          quiz: {
+            q: "¿Cuál es la capital de Canadá?",
+            options: ["Toronto", "Vancouver", "Ottawa"],
+            answer: 2,
+            explanation: "Ottawa es la capital federal de Canadá."
+          }
+        }
+      ],
+      humana: [
+        {
+          id: "poblacion-distribucion",
+          title: "Distribución de la población",
+          summary: "La población mundial se distribuye de forma desigual: los valles fértiles, costas templadas y áreas urbanas concentran mayor densidad, frente a desiertos, alta montaña o regiones polares.",
+          example: "El delta del río Nilo o las llanuras del este y sur de Asia presentan altas densidades frente a zonas interiores áridas.",
+          precisionNote: "La población mundial superó los 8.000 millones de personas en noviembre de 2022 según estimaciones de Naciones Unidas.",
+          quiz: {
+            q: "¿Qué zonas suelen concentrar mayor densidad de población?",
+            options: ["Costas accesibles, valles fértiles y grandes áreas urbanas", "Casquetes glaciares y desiertos hiperáridos", "Cumbres de alta montaña sin vías de acceso"],
+            answer: 0,
+            explanation: "La disponibilidad de agua, suelos fértiles, climas benignos y conectividad favorece el poblamiento."
+          }
+        },
+        {
+          id: "urbanizacion-migraciones",
+          title: "Urbanización y migraciones",
+          summary: "La urbanización es el crecimiento de la población y del peso económico y social de las ciudades; las migraciones son los desplazamientos de población entre lugares de origen y destino.",
+          example: "El éxodo rural hacia ciudades y los movimientos laborales o educativos transforman la estructura demográfica.",
+          precisionNote: "Más de la mitad de la población mundial vive en áreas urbanas según los informes demográficos de la ONU.",
+          quiz: {
+            q: "¿Qué se entiende por urbanización en geografía humana?",
+            options: [
+              "El proceso de concentración de población y actividades en ciudades y áreas metropolitanas",
+              "La transformación de bosques en cultivos de secano",
+              "El trazado de paralelos y meridianos"
+            ],
+            answer: 0,
+            explanation: "La urbanización refleja el crecimiento urbano y el aumento de la proporción de habitantes en ciudades."
+          }
+        }
+      ],
+      economica: [
+        {
+          id: "sectores-economicos",
+          title: "Sectores económicos",
+          summary: "La actividad económica suele agruparse en sector primario (extracción y aprovechamiento directo de recursos naturales), secundario (transformación industrial y construcción) y terciario (servicios).",
+          example: "La agricultura y la pesca pertenecen al sector primario; la manufactura al secundario; y el transporte, comercio, educación o turismo al terciario.",
+          precisionNote: "En las economías de renta alta el sector terciario concentra la mayor parte del empleo y del valor añadido.",
+          quiz: {
+            q: "¿A qué sector económico pertenecen la agricultura, la ganadería y la pesca?",
+            options: ["Sector primario", "Sector secundario", "Sector terciario"],
+            answer: 0,
+            explanation: "El sector primario comprende las actividades de obtención directa de recursos naturales."
+          }
+        },
+        {
+          id: "recursos-comercio",
+          title: "Recursos naturales y comercio global",
+          summary: "La distribución desigual de recursos energéticos, minerales, tierras cultivables y rutas marítimas impulsa el intercambio comercial y la interdependencia entre regiones.",
+          example: "Los estrechos y canales marítimos facilitan el tránsito de mercancías entre cuencas oceánicas.",
+          precisionNote: "El transporte marítimo canaliza la mayor parte del volumen del comercio internacional de mercancías.",
+          quiz: {
+            q: "¿Por qué es relevante el comercio marítimo en la geografía económica?",
+            options: [
+              "Porque conecta mercados globales y transporta gran volumen de mercancías a larga distancia",
+              "Porque impide el intercambio entre continentes",
+              "Porque solo se utiliza en lagos interiores"
+            ],
+            answer: 0,
+            explanation: "El transporte marítimo es clave para enlazar regiones productoras y consumidoras a escala global."
+          }
+        }
+      ]
+    };
+
+    let currentLearnCategory = "fisica";
+    let currentLearnTopic = "relieve";
+
+    function selectLearnCategory(catId) {
+      currentLearnCategory = catId;
+      const topics = LEARN_TOPICS[catId] || [];
+      currentLearnTopic = topics.length > 0 ? topics[0].id : "";
+      renderLearnSection();
+    }
+
+    function selectLearnTopic(topicId) {
+      currentLearnTopic = topicId;
+      renderLearnSection();
+    }
+
+    function renderLearnSection() {
+      const container = document.getElementById('learn-content');
+      if (!container) return;
+
+      const catObj = LEARN_CATEGORIES.find(c => c.id === currentLearnCategory) || LEARN_CATEGORIES[0];
+      const topics = LEARN_TOPICS[catObj.id] || [];
+      const activeTopic = topics.find(t => t.id === currentLearnTopic) || topics[0];
+      if (activeTopic) currentLearnTopic = activeTopic.id;
+
+      const catTabsHtml = LEARN_CATEGORIES.map(c => {
+        const isAct = c.id === catObj.id;
+        return `<button type="button" class="ga-pill ${isAct ? 'active' : ''}" onclick="selectLearnCategory('${c.id}')">${c.label}</button>`;
+      }).join('');
+
+      const topicChipsHtml = topics.map(t => {
+        const isAct = t.id === activeTopic.id;
+        return `<button type="button" class="ga-chip ${isAct ? 'active' : ''}" onclick="selectLearnTopic('${t.id}')">${t.title}</button>`;
+      }).join('');
+
+      const quizHtml = activeTopic && activeTopic.quiz ? `
+        <div class="ga-quiz-box">
+          <h3>Comprueba lo aprendido: ${activeTopic.title}</h3>
+          <p style="margin:0.35rem 0 0; font-weight:600;">${activeTopic.quiz.q}</p>
+          <div id="learn-quiz-options" class="ga-options-stack">
+            ${activeTopic.quiz.options.map((opt, idx) => `
+              <button type="button" class="ga-choice-btn" onclick="answerLearnQuiz(${idx}, ${activeTopic.quiz.answer}, '${activeTopic.quiz.explanation.replace(/'/g, "\\'")}')">${opt}</button>
+            `).join('')}
+          </div>
+          <div id="learn-quiz-feedback" class="ga-inline-feedback"></div>
+        </div>
+      ` : '';
+
+      container.innerHTML = `
+        <div class="ga-section-header-row">
+          <div>
+            <span class="ga-badge">Aula Interactiva · ${topics.length} temas</span>
+            <h3 style="margin:0;">${catObj.label}</h3>
+          </div>
+          <div class="ga-pill-row">${catTabsHtml}</div>
+        </div>
+        <div class="ga-topic-bar">${topicChipsHtml}</div>
+        ${activeTopic ? `
+          <article>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.5rem;">
+              <span class="ga-tag">${catObj.label}</span>
+              <span class="ga-tag ga-tag-gold">${activeTopic.title}</span>
+            </div>
+            <h3 style="margin:0.25rem 0 0.5rem;">${activeTopic.title}</h3>
+            <p class="ga-lead-text">${activeTopic.summary}</p>
+            <div class="ga-grid-2">
+              <div class="ga-callout ga-callout-ocean">
+                <strong>Ejemplo geográfico</strong>
+                <p style="margin:0.35rem 0 0;">${activeTopic.example}</p>
+              </div>
+              <div class="ga-callout ga-callout-forest">
+                <strong>Dato y precisión</strong>
+                <p style="margin:0.35rem 0 0;">${activeTopic.precisionNote}</p>
+              </div>
+            </div>
+            ${quizHtml}
+          </article>
+        ` : ''}
+      `;
+    }
+
+    function answerLearnQuiz(chosenIdx, correctIdx, explanation) {
+      const opts = document.querySelectorAll('#learn-quiz-options .ga-choice-btn');
+      const fb = document.getElementById('learn-quiz-feedback');
+      opts.forEach((btn, idx) => {
+        btn.classList.remove('is-right', 'is-wrong');
+        if (idx === correctIdx) btn.classList.add('is-right');
+        else if (idx === chosenIdx) btn.classList.add('is-wrong');
+      });
+      if (fb) {
+        const ok = chosenIdx === correctIdx;
+        fb.style.color = ok ? '#15803d' : '#b91c1c';
+        fb.textContent = (
