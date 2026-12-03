@@ -709,6 +709,18 @@
       return copy;
     }
 
+    function shuffleOptionsWithAnswer(options, correctIndex) {
+      const mapped = options.map((text, idx) => ({
+        text,
+        isCorrect: idx === correctIndex
+      }));
+      const shuffled = shuffle(mapped);
+      return {
+        options: shuffled.map(o => o.text),
+        correctIndex: shuffled.findIndex(o => o.isCorrect)
+      };
+    }
+
     function updateSessionStats() {
       const totalEl = document.getElementById('stat-countries-total');
       const solvedEl = document.getElementById('stat-solved-count');
@@ -1227,6 +1239,7 @@
 
     let currentLearnCategory = "fisica";
     let currentLearnTopic = "relieve";
+    let currentLearnQuizExplanation = "";
 
     function selectLearnCategory(catId) {
       currentLearnCategory = catId;
@@ -1259,18 +1272,23 @@
         return `<button type="button" class="ga-chip ${isAct ? 'active' : ''}" onclick="selectLearnTopic('${t.id}')">${t.title}</button>`;
       }).join('');
 
-      const quizHtml = activeTopic && activeTopic.quiz ? `
-        <div class="ga-quiz-box">
-          <h3>Comprueba lo aprendido: ${activeTopic.title}</h3>
-          <p style="margin:0.35rem 0 0; font-weight:600;">${activeTopic.quiz.q}</p>
-          <div id="learn-quiz-options" class="ga-options-stack">
-            ${activeTopic.quiz.options.map((opt, idx) => `
-              <button type="button" class="ga-choice-btn" onclick="answerLearnQuiz(${idx}, ${activeTopic.quiz.answer}, '${activeTopic.quiz.explanation.replace(/'/g, "\\'")}')">${opt}</button>
-            `).join('')}
+      let quizHtml = '';
+      if (activeTopic && activeTopic.quiz) {
+        const mixedQuiz = shuffleOptionsWithAnswer(activeTopic.quiz.options, activeTopic.quiz.answer);
+        currentLearnQuizExplanation = activeTopic.quiz.explanation;
+        quizHtml = `
+          <div class="ga-quiz-box">
+            <h3>Comprueba lo aprendido: ${activeTopic.title}</h3>
+            <p style="margin:0.35rem 0 0; font-weight:600;">${activeTopic.quiz.q}</p>
+            <div id="learn-quiz-options" class="ga-options-stack">
+              ${mixedQuiz.options.map((opt, idx) => `
+                <button type="button" class="ga-choice-btn" onclick="answerLearnQuiz(${idx}, ${mixedQuiz.correctIndex})">${opt}</button>
+              `).join('')}
+            </div>
+            <div id="learn-quiz-feedback" class="ga-inline-feedback"></div>
           </div>
-          <div id="learn-quiz-feedback" class="ga-inline-feedback"></div>
-        </div>
-      ` : '';
+        `;
+      }
 
       container.innerHTML = `
         <div class="ga-section-header-row">
@@ -1305,7 +1323,7 @@
       `;
     }
 
-    function answerLearnQuiz(chosenIdx, correctIdx, explanation) {
+    function answerLearnQuiz(chosenIdx, correctIdx) {
       const opts = document.querySelectorAll('#learn-quiz-options .ga-choice-btn');
       const fb = document.getElementById('learn-quiz-feedback');
       opts.forEach((btn, idx) => {
@@ -1316,4 +1334,497 @@
       if (fb) {
         const ok = chosenIdx === correctIdx;
         fb.style.color = ok ? '#15803d' : '#b91c1c';
-        fb.textContent = (
+        fb.textContent = (ok ? '¡Correcto! ' : 'Respuesta incorrecta. ') + currentLearnQuizExplanation;
+      }
+    }
+
+    const ATLAS_LAYERS = {
+      politico: {
+        title: "Mapa Político",
+        description: "Muestra la división territorial en Estados y países. Pulsa sobre cualquier país para ver su capital, continente y ficha.",
+        legend: ["Estados y territorios", "Fronteras administrativas", "Selección interactiva"],
+        colorFn: () => "#93c5fd"
+      },
+      continentes: {
+        title: "Continentes",
+        description: "Diferencia visualmente las grandes masas continentales representadas en el mapa.",
+        legend: ["Europa", "Asia", "África", "América del Norte", "América del Sur", "Oceanía"],
+        colorFn: (iso) => {
+          const c = COUNTRY_BY_ID.get(iso);
+          const cont = c ? c.continent : "";
+          const palette = {
+            "Europa": "#60a5fa",
+            "Asia": "#f59e0b",
+            "África": "#34d399",
+            "América del Norte": "#a78bfa",
+            "América del Sur": "#f87171",
+            "Oceanía": "#2dd4bf"
+          };
+          return palette[cont] || "#e2e8f0";
+        }
+      },
+      fisico: {
+        title: "Relieve / Físico",
+        description: "Capa de referencia sobre las formas del relieve terrestre: llanuras, mesetas, cordilleras y cuencas.",
+        legend: ["Tierras bajas y llanuras", "Mesetas y piedemontes", "Zonas montañosas"],
+        colorFn: () => "#86efac"
+      },
+      cordilleras: {
+        title: "Grandes Cordilleras",
+        description: "Destaca regiones asociadas a grandes alineaciones montañosas como los Andes, el Himalaya, las Montañas Rocosas o los Alpes.",
+        legend: ["Cinturones orogénicos principales", "Otras regiones"],
+        colorFn: (iso) => ["152", "604", "170", "032", "356", "156", "840", "124", "250", "380", "276"].includes(iso) ? "#d97706" : "#e2e8f0"
+      },
+      rios: {
+        title: "Grandes Ríos",
+        description: "Capa de referencia sobre las grandes cuencas hidrográficas del mundo (Amazonas, Nilo, Yangtsé, Misisipi, Danubio).",
+        legend: ["Cuencas fluviales destacadas", "Otras regiones"],
+        colorFn: (iso) => ["076", "604", "170", "818", "404", "156", "840", "276"].includes(iso) ? "#38bdf8" : "#e2e8f0"
+      },
+      oceanos: {
+        title: "Océanos y Mares",
+        description: "Observa los países ribereños y su relación con los océanos Pacífico, Atlántico, Índico, Ártico y Austral.",
+        legend: ["Zonas costeras y continentales", "Océano de fondo"],
+        colorFn: () => "#7dd3fc"
+      },
+      climas: {
+        title: "Zonas Climáticas",
+        description: "Aproximación didáctica a las grandes franjas climáticas según latitud y disposición continental.",
+        legend: ["Franjas cálidas / tropicales", "Franjas templadas / variadas"],
+        colorFn: (iso) => {
+          const c = COUNTRY_BY_ID.get(iso);
+          if (!c) return "#e2e8f0";
+          return (c.continent === "África" || c.continent === "América del Sur") ? "#fbbf24" : "#6ee7b7";
+        }
+      },
+      poblacion: {
+        title: "Distribución de la Población",
+        description: "Explora cómo la población se distribuye entre distintos países y continentes.",
+        legend: ["Núcleos de alta población", "Resto de territorios"],
+        colorFn: (iso) => ["156", "356", "840", "566", "076", "484", "392", "643", "276", "826", "250", "380"].includes(iso) ? "#fb7185" : "#e2e8f0"
+      }
+    };
+
+    let currentAtlasLayer = "politico";
+
+    function selectAtlasLayer(layerKey) {
+      if (!ATLAS_LAYERS[layerKey]) return;
+      currentAtlasLayer = layerKey;
+      document.querySelectorAll('[data-atlas-layer]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.atlasLayer === layerKey);
+      });
+      applyAtlasLayer(layerKey);
+    }
+
+    function applyAtlasLayer(layerKey) {
+      const layer = ATLAS_LAYERS[layerKey] || ATLAS_LAYERS.politico;
+      const panel = document.getElementById('atlas-layer-panel');
+      if (panel) {
+        panel.innerHTML = `
+          <h3 style="margin:0 0 0.35rem;">${layer.title}</h3>
+          <p style="margin:0 0 0.65rem; color:var(--ink-secondary);">${layer.description}</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+            ${layer.legend.map(item => `<span class="ga-tag">${item}</span>`).join('')}
+          </div>
+        `;
+      }
+      if (mapsState.atlas && mapsState.atlas.g) {
+        mapsState.atlas.g.selectAll('.country-path').style('fill', function() {
+          const iso = String(this.getAttribute('data-iso') || '').padStart(3, '0');
+          return layer.colorFn(iso);
+        });
+      }
+    }
+
+    function handleAtlasCountryClick(iso) {
+      const c = COUNTRY_BY_ID.get(iso);
+      const box = document.getElementById('atlas-selected-country');
+      if (!box) return;
+      if (c) {
+        const extra = (typeof COUNTRY_PROFILES_EXTRAS !== 'undefined' && COUNTRY_PROFILES_EXTRAS[c.id]) || {};
+        box.innerHTML = `
+          <strong>País seleccionado:</strong> ${c.name} · <strong>Capital:</strong> ${c.capital} · <strong>Continente:</strong> ${c.continent}
+          ${extra.region ? `<br><span style="color:var(--ink-secondary);">Región: ${extra.region}${extra.language ? ` · Idioma: ${extra.language}` : ''}</span>` : ''}
+          <div style="margin-top:0.5rem;"><button type="button" class="ga-btn ga-btn-ghost" onclick="openCountryProfile('${c.id}')">Ver ficha completa →</button></div>
+        `;
+      } else {
+        box.innerHTML = `Territorio código ISO <strong>${iso}</strong> seleccionado en el mapa.`;
+      }
+    }
+
+    const COUNTRY_PROFILES_EXTRAS = {
+      "032": { region: "Cono Sur", language: "Español", currency: "Peso argentino", fact: "Alberga el punto más bajo de América del Sur (laguna del Carbón) y la cordillera de los Andes en su límite occidental." },
+      "036": { region: "Australasia", language: "Inglés", currency: "Dólar australiano", fact: "Es a la vez un país y la mayor masa continental de Oceanía, con ecosistemas como la Gran Barrera de Coral y el outback." },
+      "076": { region: "América del Sur", language: "Portugués", currency: "Real brasileño", fact: "Es el país más extenso de América del Sur y alberga gran parte de la cuenca del río Amazonas." },
+      "124": { region: "Norteamérica", language: "Inglés y francés", currency: "Dólar canadiense", fact: "Posee uno de los litorales más extensos del mundo y abundantes lagos de origen glaciar." },
+      "152": { region: "Cono Sur", language: "Español", currency: "Peso chileno", fact: "Se extiende como una estrecha franja entre el océano Pacífico y los Andes, incluyendo el desierto de Atacama." },
+      "156": { region: "Asia Oriental", language: "Chino mandarín", currency: "Renminbi / Yuan", fact: "Abarca desde costas del Pacífico hasta mesetas de gran altitud como el Tíbet y grandes sistemas fluviales como el Yangtsé." },
+      "170": { region: "Norte de América del Sur", language: "Español", currency: "Peso colombiano", fact: "Es el único país sudamericano con costas tanto en el océano Pacífico como en el mar Caribe." },
+      "276": { region: "Europa Central", language: "Alemán", currency: "Euro", fact: "Limita con nueve países en el centro de Europa y cuenta con redes fluviales como el Rin y el Danubio." },
+      "356": { region: "Asia del Sur", language: "Hindi, inglés y lenguas reconocidas", currency: "Rupia india", fact: "Se extiende desde la cordillera del Himalaya al norte hasta la península del Decán y el océano Índico." },
+      "380": { region: "Europa Meridional", language: "Italiano", currency: "Euro", fact: "Península mediterránea acompañada de islas como Sicilia y Cerdeña, con los Alpes al norte y los Apeninos." },
+      "392": { region: "Asia Oriental", language: "Japonés", currency: "Yen", fact: "Archipiélago volcánico y montañoso en el Pacífico noroccidental formado por cuatro islas principales y miles de islas menores." },
+      "484": { region: "América del Norte", language: "Español", currency: "Peso mexicano", fact: "Conecta América del Norte con Centroamérica entre los océanos Pacífico y Atlántico/golfo de México." },
+      "604": { region: "América del Sur", language: "Español, quechua y aimara", currency: "Sol", fact: "Combina costa pacífica árida, cordillera andina con el lago Titicaca y selva amazónica." },
+      "643": { region: "Eurasia", language: "Ruso", currency: "Rublo ruso", fact: "Es el país más extenso del mundo por superficie, abarcando desde Europa oriental hasta el Pacífico norte." },
+      "724": { region: "Europa Meridional", language: "Español", currency: "Euro", fact: "Ocupa la mayor parte de la península ibérica junto con los archipiélagos balear y canario y ciudades en el norte de África." },
+      "826": { region: "Europa Noroccidental", language: "Inglés", currency: "Libra esterlina", fact: "Estado insular compuesto por Gran Bretaña e Irlanda del Norte, rodeado por el Atlántico, el mar del Norte y el canal de la Mancha." },
+      "840": { region: "América del Norte", language: "Inglés", currency: "Dólar estadounidense", fact: "Abarca desde el Atlántico hasta el Pacífico en América del Norte, además de Alaska y el archipiélago de Hawái." },
+      "250": { region: "Europa Occidental", language: "Francés", currency: "Euro", fact: "Cuenta con fachadas atlántica y mediterránea, sistemas montañosos como los Alpes y los Pirineos, y territorios de ultramar." },
+      "710": { region: "África Austral", language: "Inglés, zulú, xhosa y otras lenguas oficiales", currency: "Rand", fact: "Situado en el extremo sur de África entre los océanos Atlántico e Índico, con tres ciudades institucionales principales (Pretoria, Ciudad del Cabo y Bloemfontein)." },
+      "818": { region: "África del Norte", language: "Árabe", currency: "Libra egipcia", fact: "Enlaza el noreste de África con Asia a través del Sinaí y se articula históricamente en torno al valle y delta del Nilo." },
+      "566": { region: "África Occidental", language: "Inglés", currency: "Naira", fact: "País muy poblado de África occidental con costa en el golfo de Guinea y el delta del Níger." },
+      "404": { region: "África Oriental", language: "Suajili e inglés", currency: "Chelín keniano", fact: "Bañado por el océano Índico, con sabanas, tierras altas del Valle del Rift y el monte Kenia." },
+      "554": { region: "Polinesia / Oceanía", language: "Inglés, maorí y lengua de señas neozelandesa", currency: "Dólar neozelandés", fact: "País insular en el Pacífico sur formado principalmente por la Isla Norte y la Isla Sur, de relieve montañoso y volcánico." }
+    };
+
+    function getCountryProfile(countryId) {
+      const base = COUNTRY_BY_ID.get(countryId) || COUNTRIES_DATA[0];
+      const extra = COUNTRY_PROFILES_EXTRAS[base.id] || {};
+      return {
+        id: base.id,
+        name: base.name,
+        capital: base.capital,
+        continent: base.continent,
+        region: extra.region || base.continent,
+        language: extra.language || "Dato geográfico de referencia",
+        currency: extra.currency || "Moneda oficial",
+        fact: extra.fact || `${base.name} tiene su capital en ${base.capital} y pertenece a ${base.continent}.`
+      };
+    }
+
+    function renderFlagSvg(countryId, countryName) {
+      const palettes = {
+        "724": ["#aa151b", "#f1bf00", "#aa151b"],
+        "250": ["#0055a4", "#ffffff", "#ef4135"],
+        "276": ["#000000", "#dd0000", "#ffce00"],
+        "380": ["#009246", "#ffffff", "#ce2b37"],
+        "032": ["#74acdf", "#ffffff", "#74acdf"],
+        "076": ["#009c3b", "#ffdf00", "#002776"],
+        "156": ["#de2910", "#ffde00", "#de2910"],
+        "392": ["#ffffff", "#bc002d", "#ffffff"],
+        "840": ["#1e3a8a", "#dc2626", "#ffffff"],
+        "124": ["#d80621", "#ffffff", "#d80621"]
+      };
+      const cols = palettes[countryId] || ["#0e4b82", "#e2e8f0", "#177256"];
+      return `<svg viewBox="0 0 60 40" role="img" aria-label="Bandera de ${countryName}"><rect width="60" height="40" fill="${cols[1]}"/><rect y="0" width="60" height="12" fill="${cols[0]}"/><rect y="28" width="60" height="12" fill="${cols[2]}"/></svg>`;
+    }
+
+    function renderCountryProfiles() {
+      const container = document.getElementById('profiles-container');
+      if (!container) return;
+
+      const searchInput = document.getElementById('profile-search-input');
+      const contSelect = document.getElementById('profile-continent-filter');
+      const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+      const cont = contSelect ? contSelect.value : 'ALL';
+
+      const list = COUNTRIES_DATA.filter(c => {
+        const matchCont = cont === 'ALL' || c.continent === cont;
+        const extra = COUNTRY_PROFILES_EXTRAS[c.id] || {};
+        const hay = `${c.name} ${c.capital} ${c.continent} ${extra.region || ''} ${extra.language || ''} ${extra.currency || ''}`.toLowerCase();
+        const matchQ = !q || hay.includes(q);
+        return matchCont && matchQ;
+      });
+
+      if (list.length === 0) {
+        container.innerHTML = `<div style="padding:1rem; text-align:center;"><p>No se encontraron fichas de países con ese filtro.</p><button type="button" class="ga-btn ga-btn-secondary" onclick="resetProfileFilters()">Restablecer filtros</button></div>`;
+        return;
+      }
+
+      container.innerHTML = `<div class="ga-profiles-grid">${list.map(c => {
+        const extra = COUNTRY_PROFILES_EXTRAS[c.id] || {};
+        return `
+          <article class="ga-profile-card" onclick="openCountryProfile('${c.id}')">
+            <div class="ga-profile-top">
+              <div class="ga-flag-frame">${renderFlagSvg(c.id, c.name)}</div>
+              <span class="ga-continent-pill">${c.continent}</span>
+            </div>
+            <h3 style="margin:0 0 0.25rem;">${c.name}</h3>
+            <p style="margin:0.15rem 0; font-size:0.9rem;"><strong>Capital:</strong> ${c.capital}</p>
+            <p style="margin:0.15rem 0 0.65rem; font-size:0.84rem; color:var(--ink-muted);">${extra.region || c.continent}</p>
+            <button type="button" class="ga-btn ga-btn-ghost" onclick="event.stopPropagation(); openCountryProfile('${c.id}')">Ver ficha completa →</button>
+          </article>
+        `;
+      }).join('')}</div>`;
+    }
+
+    function openCountryProfile(countryId) {
+      const p = getCountryProfile(countryId);
+      const modal = document.getElementById('country-profile-modal');
+      const titleEl = document.getElementById('profile-modal-title');
+      const bodyEl = document.getElementById('profile-modal-body');
+      if (!modal || !bodyEl) return;
+      if (titleEl) titleEl.textContent = p.name;
+      bodyEl.innerHTML = `
+        <div style="display:flex; align-items:center; gap:0.85rem; margin-bottom:1rem;">
+          <div class="ga-flag-frame">${renderFlagSvg(p.id, p.name)}</div>
+          <div>
+            <span class="ga-continent-pill">${p.continent}</span>
+            <p style="margin:0.35rem 0 0; color:var(--ink-secondary);"><strong>Subregión:</strong> ${p.region}</p>
+          </div>
+        </div>
+        <p><strong>Capital:</strong> ${p.capital}</p>
+        <p><strong>Idioma(s):</strong> ${p.language}</p>
+        <p><strong>Moneda:</strong> ${p.currency}</p>
+        <div class="ga-callout ga-callout-ocean" style="margin-top:0.75rem;">
+          <strong>Nota geográfica</strong>
+          <p style="margin:0.35rem 0 0;">${p.fact}</p>
+        </div>
+      `;
+      modal.classList.add('open');
+    }
+
+    function closeCountryProfile() {
+      const modal = document.getElementById('country-profile-modal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    const FLAG_POOL = [
+      { id: "724", name: "España", info: "Bandera tricolor horizontal rojo-amarillo-rojo con franja central más ancha." },
+      { id: "250", name: "Francia", info: "Tres franjas verticales azul, blanco y rojo." },
+      { id: "276", name: "Alemania", info: "Tres franjas horizontales negro, rojo y oro." },
+      { id: "380", name: "Italia", info: "Tres franjas verticales verde, blanco y rojo." },
+      { id: "032", name: "Argentina", info: "Tres franjas horizontales celeste, blanco y celeste." },
+      { id: "076", name: "Brasil", info: "Fondo verde con rombo amarillo y esfera azul en el centro." },
+      { id: "156", name: "China", info: "Fondo rojo con estrella mayor y cuatro estrellas menores en la esquina superior izquierda." },
+      { id: "392", name: "Japón", info: "Campo blanco con un disco rojo centrado." },
+      { id: "840", name: "Estados Unidos", info: "Franjas horizontales rojas y blancas y cantón azul con estrellas." },
+      { id: "124", name: "Canadá", info: "Franjas rojas laterales y cuadro blanco central con hoja de arce roja." }
+    ];
+
+    const RIVERS_QUESTIONS = [
+      { q: "¿Qué río atraviesa gran parte de la cuenca amazónica en América del Sur?", options: ["Río Amazonas", "Río Danubio", "Río Mekong"], answer: 0, explanation: "El río Amazonas articula la mayor cuenca hidrográfica del mundo por caudal en América del Sur." },
+      { q: "¿Qué río fluye hacia el norte y desemboca en el Mediterráneo tras recorrer el noreste de África?", options: ["Río Níger", "Río Nilo", "Río Zambeze"], answer: 1, explanation: "El río Nilo recorre el noreste de África hasta su delta en el mar Mediterráneo." },
+      { q: "¿Cuál de estos ríos es uno de los grandes ejes fluviales de Europa central?", options: ["Río Danubio", "Río Orinoco", "Río Murray"], answer: 0, explanation: "El Danubio discurre por Europa central y oriental hasta el mar Negro." }
+    ];
+
+    const RANGES_QUESTIONS = [
+      { q: "¿En qué continente se localiza la cordillera de los Andes?", options: ["África", "América del Sur", "Oceanía"], answer: 1, explanation: "Los Andes se extienden a lo largo del oeste de América del Sur." },
+      { q: "¿Qué cordillera asiática alberga las cumbres más elevadas de la Tierra?", options: ["El Himalaya", "Los Pirineos", "Los Apalaches"], answer: 0, explanation: "El Himalaya, en Asia, reúne las montañas más altas del planeta." },
+      { q: "¿Qué cordillera separa tradicionalmente la península ibérica del resto de Europa continental?", options: ["Los Pirineos", "Los Urales", "El Cáucaso"], answer: 0, explanation: "Los Pirineos forman el istmo montañoso entre la península ibérica y Francia." }
+    ];
+
+    const OCEANS_QUESTIONS = [
+      { q: "¿Cuál es el océano más extenso de la Tierra?", options: ["Océano Pacífico", "Océano Atlántico", "Océano Índico"], answer: 0, explanation: "El océano Pacífico ocupa mayor superficie y profundidad media que los demás océanos." },
+      { q: "¿Qué mar bordea el sur de Europa, el norte de África y el oeste de Asia?", options: ["Mar Mediterráneo", "Mar Báltico", "Mar de Japón"], answer: 0, explanation: "El mar Mediterráneo comunica con el océano Atlántico a través del estrecho de Gibraltar." },
+      { q: "¿Qué océano se ubica principalmente al sur de Asia, entre África y Australia?", options: ["Océano Índico", "Océano Ártico", "Océano Atlántico"], answer: 0, explanation: "El océano Índico se sitúa entre África, Asia y Oceanía." }
+    ];
+
+    const CITIES_QUESTIONS = [
+      { q: "¿Cuál es la capital de Japón?", options: ["Kioto", "Osaka", "Tokio"], answer: 2, explanation: "Tokio es la capital de Japón." },
+      { q: "¿En qué país se encuentra la ciudad de Buenos Aires?", options: ["Uruguay", "Argentina", "Chile"], answer: 1, explanation: "Buenos Aires es la capital de Argentina." },
+      { q: "¿Cuál es la capital de Egipto?", options: ["Alejandría", "El Cairo", "Luxor"], answer: 1, explanation: "El Cairo es la capital de Egipto." }
+    ];
+
+    const TRUE_FALSE_QUESTIONS = [
+      { statement: "El paralelo 0° corresponde al ecuador terrestre.", isTrue: true, explanation: "Verdadero: el ecuador es el paralelo de latitud 0° que divide la Tierra en hemisferio norte y hemisferio sur." },
+      { statement: "Canberra es la capital de Australia.", isTrue: true, explanation: "Verdadero: Canberra es la capital federal de Australia." },
+      { statement: "El océano Índico es más extenso que el océano Pacífico.", isTrue: false, explanation: "Falso: el océano Pacífico es el más grande del planeta." },
+      { statement: "El meridiano de Greenwich se toma como referencia de longitud 0°.", isTrue: true, explanation: "Verdadero: el meridiano cero o de Greenwich sirve como origen para medir la longitud este y oeste." }
+    ];
+
+    const WORLD_CHALLENGE_QUESTIONS = [
+      ...RIVERS_QUESTIONS,
+      ...RANGES_QUESTIONS,
+      ...OCEANS_QUESTIONS,
+      ...CITIES_QUESTIONS
+    ];
+
+    let currentNewGame = "flags";
+    let newGameState = { score: 0, answered: 0, locked: false, currentItem: null };
+
+    function openSpecificNewGame(gameKey) {
+      switchView('games');
+      selectNewGame(gameKey);
+    }
+
+    function selectNewGame(gameKey) {
+      currentNewGame = gameKey;
+      document.querySelectorAll('[data-newgame]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.newgame === gameKey);
+      });
+      newGameState.score = 0;
+      newGameState.answered = 0;
+      newGameState.currentItem = null;
+      resetNewGame();
+    }
+
+    function resetNewGame() {
+      newGameState.score = 0;
+      newGameState.answered = 0;
+      nextNewGameRound();
+    }
+
+    function pickNonRepeating(list, prevVal, keyFn) {
+      if (!Array.isArray(list) || list.length <= 1 || !prevVal) return shuffle(list)[0];
+      const prevKey = keyFn(prevVal);
+      const filtered = list.filter(item => keyFn(item) !== prevKey);
+      return shuffle(filtered.length > 0 ? filtered : list)[0];
+    }
+
+    function nextNewGameRound() {
+      const stage = document.getElementById('new-game-stage');
+      if (!stage) return;
+      newGameState.locked = false;
+
+      const titles = {
+        flags: "Adivina la Bandera",
+        truefalse: "Verdadero o Falso",
+        rivers: "Ríos del Mundo",
+        ranges: "Cordilleras",
+        oceans: "Océanos y Mares",
+        cities: "Grandes Ciudades",
+        challenge: "Reto Combinado"
+      };
+
+      const headerHtml = `
+        <div class="ga-section-header-row">
+          <div>
+            <span class="ga-badge">Modo de Juego</span>
+            <h3 style="margin:0;">${titles[currentNewGame] || "Juego de Geografía"}</h3>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <strong>Puntuación: ${newGameState.score} / ${newGameState.answered}</strong>
+            <button type="button" class="ga-btn ga-btn-secondary" onclick="resetNewGame()">Reiniciar ronda</button>
+          </div>
+        </div>
+      `;
+
+      if (currentNewGame === "flags") {
+        const prevTarget = newGameState.currentItem && newGameState.currentItem.targetFlag;
+        const target = pickNonRepeating(FLAG_POOL, prevTarget, f => f.id);
+        const others = shuffle(FLAG_POOL.filter(f => f.id !== target.id)).slice(0, 3);
+        const shuffledChoices = shuffle([target, ...others]);
+        newGameState.currentItem = { targetFlag: target };
+
+        stage.innerHTML = `
+          ${headerHtml}
+          <p style="margin:0.5rem 0 0.85rem;">¿A qué país corresponde esta bandera?</p>
+          <div class="ga-flag-frame" style="width:120px; height:80px; margin-bottom:1rem;">${renderFlagSvg(target.id, target.name)}</div>
+          <div class="ga-choices-grid">
+            ${shuffledChoices.map(ch => `
+              <button type="button" class="ga-choice-btn" onclick="checkFlagAnswer('${ch.id}', '${target.id}', this)">${ch.name}</button>
+            `).join('')}
+          </div>
+          <div id="new-game-feedback" class="ga-inline-feedback"></div>
+          <div id="new-game-next-wrap" style="margin-top:0.85rem;"></div>
+        `;
+      } else if (currentNewGame === "truefalse") {
+        const item = pickNonRepeating(TRUE_FALSE_QUESTIONS, newGameState.currentItem, q => q.statement);
+        newGameState.currentItem = item;
+        stage.innerHTML = `
+          ${headerHtml}
+          <p style="margin:0.75rem 0 1rem; font-size:1.05rem; font-weight:600;">${item.statement}</p>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button type="button" class="ga-choice-btn" onclick="checkTrueFalse(true, this)">Verdadero</button>
+            <button type="button" class="ga-choice-btn" onclick="checkTrueFalse(false, this)">Falso</button>
+          </div>
+          <div id="new-game-feedback" class="ga-inline-feedback"></div>
+          <div id="new-game-next-wrap" style="margin-top:0.85rem;"></div>
+        `;
+      } else {
+        const bankMap = {
+          rivers: RIVERS_QUESTIONS,
+          ranges: RANGES_QUESTIONS,
+          oceans: OCEANS_QUESTIONS,
+          cities: CITIES_QUESTIONS,
+          challenge: WORLD_CHALLENGE_QUESTIONS
+        };
+        const bank = bankMap[currentNewGame] || WORLD_CHALLENGE_QUESTIONS;
+        const rawItem = pickNonRepeating(bank, newGameState.currentItem, q => q.q);
+        const mixed = shuffleOptionsWithAnswer(rawItem.options, rawItem.answer);
+
+        newGameState.currentItem = {
+          q: rawItem.q,
+          options: mixed.options,
+          answer: mixed.correctIndex,
+          explanation: rawItem.explanation
+        };
+
+        stage.innerHTML = `
+          ${headerHtml}
+          <p style="margin:0.75rem 0 0.85rem; font-size:1.05rem; font-weight:600;">${newGameState.currentItem.q}</p>
+          <div class="ga-options-stack">
+            ${newGameState.currentItem.options.map((opt, idx) => `
+              <button type="button" class="ga-choice-btn" onclick="checkMcqAnswer(${idx}, this)">${opt}</button>
+            `).join('')}
+          </div>
+          <div id="new-game-feedback" class="ga-inline-feedback"></div>
+          <div id="new-game-next-wrap" style="margin-top:0.85rem;"></div>
+        `;
+      }
+    }
+
+    function showNextGameButton(htmlMsg, isCorrect) {
+      const fb = document.getElementById('new-game-feedback');
+      const nextWrap = document.getElementById('new-game-next-wrap');
+      if (fb) {
+        fb.style.color = isCorrect ? '#15803d' : '#b91c1c';
+        fb.textContent = htmlMsg;
+      }
+      if (nextWrap) {
+        nextWrap.innerHTML = `<button type="button" class="ga-btn ga-btn-primary" onclick="nextNewGameRound()">Siguiente pregunta →</button>`;
+      }
+    }
+
+    function checkFlagAnswer(chosenId, targetId, btnEl) {
+      if (newGameState.locked) return;
+      newGameState.locked = true;
+      newGameState.answered += 1;
+      const targetObj = FLAG_POOL.find(f => f.id === targetId) || { name: "País", info: "" };
+      const ok = chosenId === targetId;
+      if (ok) {
+        newGameState.score += 1;
+        if (btnEl) btnEl.classList.add('correct');
+        showNextGameButton(`¡Correcto! Es ${targetObj.name}. ${targetObj.info}`, true);
+      } else {
+        if (btnEl) btnEl.classList.add('incorrect');
+        showNextGameButton(`Incorrecto. La respuesta correcta es ${targetObj.name}. ${targetObj.info}`, false);
+      }
+    }
+
+    function checkTrueFalse(userChoice, btnEl) {
+      if (newGameState.locked) return;
+      newGameState.locked = true;
+      newGameState.answered += 1;
+      const item = newGameState.currentItem;
+      const ok = userChoice === item.isTrue;
+      if (ok) {
+        newGameState.score += 1;
+        if (btnEl) btnEl.classList.add('correct');
+        showNextGameButton(`¡Correcto! ${item.explanation}`, true);
+      } else {
+        if (btnEl) btnEl.classList.add('incorrect');
+        showNextGameButton(`Incorrecto. ${item.explanation}`, false);
+      }
+    }
+
+    function checkMcqAnswer(chosenIdx, btnEl) {
+      if (newGameState.locked) return;
+      newGameState.locked = true;
+      newGameState.answered += 1;
+      const item = newGameState.currentItem;
+      const ok = chosenIdx === item.answer;
+      const allBtns = document.querySelectorAll('#new-game-stage .ga-choice-btn');
+      if (allBtns[item.answer]) allBtns[item.answer].classList.add('correct');
+      if (ok) {
+        newGameState.score += 1;
+        showNextGameButton(`¡Correcto! ${item.explanation}`, true);
+      } else {
+        if (btnEl) btnEl.classList.add('incorrect');
+        showNextGameButton(`Incorrecto. ${item.explanation}`, false);
+      }
+    }
+
+    function initGeoAtlasV2() {
+      renderLearnSection();
+      applyAtlasLayer(currentAtlasLayer);
+      renderCountryProfiles();
+      resetNewGame();
+    }
+
+    window.addEventListener('DOMContentLoaded', initMaps);
+  </script>
+</body>
+</html>
