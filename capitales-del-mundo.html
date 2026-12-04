@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aprende las capitales del mundo por continentes con guías, métodos de memorización, curiosidades geográficas, preguntas con respuesta y retos interactivos en GeoAtlas.">
+  <link rel="canonical" href="https://aitordiazfernandez17-art.github.io/capitales-del-mundo.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aitordiazfernandez17-art.github.io/capitales-del-mundo.html">
+  <meta property="og:title" content="Capitales del mundo: aprende todas las capitales de los países | GeoAtlas">
+  <meta property="og:description" content="Guía educativa sobre las capitales del mundo por continentes, técnicas de estudio, curiosidades verificadas, preguntas y práctica en GeoAtlas.">
+  <title>Capitales del mundo: aprende todas las capitales de los países | GeoAtlas</title>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalWebPage",
+      "name": "Capitales del mundo: aprende todas las capitales de los países | GeoAtlas",
+      "url": "https://aitordiazfernandez17-art.github.io/capitales-del-mundo.html",
+      "inLanguage": "es",
+      "description": "Guía educativa para aprender y repasar las capitales del mundo por continentes, con métodos de estudio, curiosidades geográficas, ejemplos de preguntas y práctica interactiva en GeoAtlas."
+    }
+  </script>
+
+  <style>
+    :root {
+      --ocean-deep: #07284a;
+      --ocean-mid: #0e4b82;
+      --ocean-bright: #1d6fd6;
+      --emerald-deep: #064e3b;
+      --emerald-mid: #0f766e;
+      --emerald-soft: #d1fae5;
+      --gold-bright: #fbbf24;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --bg-canvas: #e9f1f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f4f8fc;
+      --ink-main: #0f172a;
+      --ink-sub: #334155;
+      --ink-muted: #64748b;
+      --border-soft: #cbd5e1;
+      --border-strong: #94a3b8;
+      --ok-bg: #dcfce7;
+      --ok-ink: #14532d;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 10px 28px rgba(7, 40, 74, 0.08);
+      --shadow-float: 0 18px 42px rgba(7, 40, 74, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      color: var(--ink-main);
+      background:
+        radial-gradient(circle at 10% 6%, rgba(29, 111, 214, 0.16), transparent 36%),
+        radial-gradient(circle at 90% 12%, rgba(15, 118, 110, 0.15), transparent 38%),
+        radial-gradient(circle at 50% 96%, rgba(217, 119, 6, 0.12), transparent 45%),
+        var(--bg-canvas);
+      min-height: 100vh;
+      line-height: 1.62;
+    }
+
+    .ga-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(135deg, var(--ocean-deep) 0%, var(--ocean-mid) 58%, var(--emerald-deep) 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 24px rgba(7, 40, 74, 0.24);
+      border-bottom: 2px solid rgba(251, 191, 36, 0.45);
+    }
+
+    .ga-header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.75rem 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .ga-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .ga-brand-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--amber));
+      color: var(--ocean-deep);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+
+    .ga-brand-sub {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: #dbeafe;
+    }
+
+    .ga-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .ga-nav-link {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.4rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      transition: all 0.15s ease;
+    }
+
+    .ga-nav-link:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .ga-nav-link.cta {
+      background: linear-gradient(135deg, var(--gold-bright), var(--amber));
+      color: var(--ocean-deep);
+      border-color: transparent;
+      font-weight: 800;
+    }
+
+    .ga-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 1.2rem 3rem;
+    }
+
+    .ga-hero {
+      background: linear-gradient(135deg, var(--ocean-deep) 0%, var(--ocean-mid) 54%, var(--emerald-mid) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-float);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      margin-bottom: 1.5rem;
+    }
+
+    .ga-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(251, 191, 36, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      color: #fde68a;
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .ga-hero h1 {
+      margin: 0.65rem 0 0.8rem;
+      font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+      line-height: 1.15;
+    }
+
+    .ga-hero p {
+      margin: 0 0 1.25rem;
+      color: #e2e8f0;
+      max-width: 840px;
+      font-size: 1.03rem;
+    }
+
+    .ga-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .ga-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.64rem 1.08rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .ga-btn:hover { transform: translateY(-1px); }
+
+    .ga-btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--amber));
+      color: var(--ocean-deep);
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.28);
+    }
+
+    .ga-btn-emerald {
+      background: linear-gradient(135deg, var(--emerald-mid), var(--emerald-deep));
+      color: #ffffff;
+    }
+
+    .ga-btn-light {
+      background: #ffffff;
+      color: var(--ocean-deep);
+      border-color: var(--border-strong);
+    }
+
+    .ga-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 1.45rem;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 1.35rem;
+    }
+
+    .ga-accent-ocean { border-top: 4px solid var(--ocean-bright); }
+    .ga-accent-emerald { border-top: 4px solid var(--emerald-mid); }
+    .ga-accent-gold { border-top: 4px solid var(--amber); }
+
+    .ga-badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.68rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+
+    .ga-badge-emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald-deep);
+    }
+
+    .ga-badge-gold {
+      background: var(--amber-soft);
+      color: #92400e;
+    }
+
+    h2 {
+      margin: 0.2rem 0 0.65rem;
+      font-size: 1.42rem;
+      color: var(--ocean-deep);
+    }
+
+    h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.08rem;
+      color: var(--ink-main);
+    }
+
+    p { margin: 0 0 0.85rem; color: var(--ink-sub); }
+    p:last-child { margin-bottom: 0; }
+
+    .ga-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 1rem;
+      margin-top: 0.85rem;
+    }
+
+    .ga-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 0.85rem;
+    }
+
+    .ga-tile {
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg-subtle) 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .ga-cap-list {
+      margin: 0.45rem 0 0;
+      padding-left: 1.15rem;
+      color: var(--ink-sub);
+      font-size: 0.94rem;
+    }
+
+    .ga-cap-list li { margin-bottom: 0.32rem; }
+
+    .ga-steps {
+      margin: 0.5rem 0 0;
+      padding-left: 1.25rem;
+      color: var(--ink-sub);
+    }
+
+    .ga-steps li { margin-bottom: 0.5rem; }
+
+    .ga-question-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1.05rem;
+      margin-bottom: 1rem;
+    }
+
+    .ga-question-card:last-child { margin-bottom: 0; }
+
+    .ga-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 0.55rem;
+      margin: 0.75rem 0;
+    }
+
+    .ga-opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-align: left;
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink-main);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .ga-opt-btn:hover {
+      border-color: var(--ocean-bright);
+      background: #f0f9ff;
+    }
+
+    .ga-opt-letter {
+      flex: 0 0 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--ink-main);
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .ga-answer-box {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.72rem 0.92rem;
+      border-radius: var(--radius-sm);
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border: 1px solid #86efac;
+      font-size: 0.9rem;
+    }
+
+    .ga-answer-box.visible { display: block; }
+
+    .ga-cta-banner {
+      background: linear-gradient(135deg, var(--ocean-mid) 0%, var(--emerald-deep) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .ga-cta-banner h2,
+    .ga-cta-banner p { color: #ffffff; }
+
+    .ga-footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.3rem 1.2rem 2.4rem;
+      border-top: 1px solid var(--border-soft);
+      color: var(--ink-sub);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .ga-footer a {
+      color: var(--ocean-mid);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .ga-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      .ga-hero { padding: 1.4rem; }
+      .ga-card { padding: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="ga-header">
+    <div class="ga-header-inner">
+      <a class="ga-brand" href="https://aitordiazfernandez17-art.github.io/">
+        <span class="ga-brand-emblem" aria-hidden="true">🌍</span>
+        <span>
+          GeoAtlas 3.0
+          <span class="ga-brand-sub">Capitales del Mundo y Geografía</span>
+        </span>
+      </a>
+      <nav class="ga-nav" aria-label="Navegación de la página">
+        <a class="ga-nav-link" href="#que-son-las-capitales">Qué son</a>
+        <a class="ga-nav-link" href="#capitales-por-continentes">Por continentes</a>
+        <a class="ga-nav-link" href="#como-memorizar">Cómo aprenderlas</a>
+        <a class="ga-nav-link" href="#curiosidades">Curiosidades</a>
+        <a class="ga-nav-link" href="#preguntas-y-retos">Retos</a>
+        <a class="ga-nav-link" href="#estudio-progresivo">Estudio</a>
+        <a class="ga-nav-link" href="https://aitordiazfernandez17-art.github.io/juegos-geografia.html">Juegos de geografía</a>
+        <a class="ga-nav-link cta" href="https://aitordiazfernandez17-art.github.io/">Entrar en GeoAtlas y practicar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="ga-main">
+    <section class="ga-hero">
+      <span class="ga-kicker">GeoAtlas 3.0 · Guía Geográfica</span>
+      <h1>Capitales del Mundo: Aprende y Repasa las Capitales por Continentes</h1>
+      <p>Conocer las capitales del mundo ayuda a situar los países, comprender su organización territorial y leer mejor las noticias y los mapas. Aquí encontrarás una guía clara con capitales organizadas por continentes, métodos de memorización, curiosidades verificadas, preguntas con respuesta y un plan de estudio progresivo.</p>
+      <div class="ga-btn-row">
+        <a class="ga-btn ga-btn-gold" href="https://aitordiazfernandez17-art.github.io/">Entrar en GeoAtlas y practicar</a>
+        <a class="ga-btn ga-btn-light" href="#capitales-por-continentes">Ver capitales por continentes</a>
+      </div>
+    </section>
+
+    <section id="que-son-las-capitales" class="ga-card ga-accent-ocean">
+      <span class="ga-badge">Concepto e importancia</span>
+      <h2>Qué Son las Capitales y Por Qué Importan en Geografía</h2>
+      <p>En geografía política, la capital de un país es la ciudad designada como sede principal de su gobierno y de sus instituciones estatales. Suele concentrar organismos administrativos, representaciones diplomáticas y, en muchos casos, importantes redes de transporte, educación y cultura.</p>
+      <p>Estudiar las capitales mundiales no consiste solo en recordar nombres de memoria: permite ubicar cada Estado dentro de su continente, distinguir entre la ciudad más poblada y la sede de gobierno, y entender cómo la geografía física —como ríos, costas, valles o mesetas— influyó en el emplazamiento de muchas ciudades.</p>
+    </section>
+
+    <section id="capitales-por-continentes" class="ga-card ga-accent-emerald">
+      <span class="ga-badge ga-badge-emerald">Organización regional</span>
+      <h2>Capitales del Mundo Organizadas por Continentes</h2>
+      <p>Agrupar las capitales del mundo por continentes facilita el aprendizaje porque conecta cada ciudad con su entorno geográfico. A continuación tienes una selección de referencia organizada por continentes:</p>
+
+      <div class="ga-grid-3">
+        <div class="ga-tile">
+          <h3>Europa</h3>
+          <ul class="ga-cap-list">
+            <li><strong>España:</strong> Madrid</li>
+            <li><strong>Francia:</strong> París</li>
+            <li><strong>Alemania:</strong> Berlín</li>
+            <li><strong>Italia:</strong> Roma</li>
+            <li><strong>Reino Unido:</strong> Londres</li>
+            <li><strong>Rusia:</strong> Moscú</li>
+            <li><strong>Islandia:</strong> Reikiavik</li>
+          </ul>
+        </div>
+
+        <div class="ga-tile">
+          <h3>Asia</h3>
+          <ul class="ga-cap-list">
+            <li><strong>China:</strong> Pekín (Beijing)</li>
+            <li><strong>India:</strong> Nueva Delhi</li>
+            <li><strong>Japón:</strong> Tokio</li>
+            <li><strong>Corea del Sur:</strong> Seúl</li>
+            <li><strong>Turquía:</strong> Ankara</li>
+            <li><strong>Tailandia:</strong> Bangkok</li>
+            <li><strong>Indonesia:</strong> Yakarta</li>
+          </ul>
+        </div>
+
+        <div class="ga-tile">
+          <h3>África</h3>
+          <ul class="ga-cap-list">
+            <li><strong>Egipto:</strong> El Cairo</li>
+            <li><strong>Nigeria:</strong> Abuya</li>
+            <li><strong>Kenia:</strong> Nairobi</li>
+            <li><strong>Sudáfrica:</strong> Pretoria (sede ejecutiva)</li>
+            <li><strong>Marruecos:</strong> Rabat</li>
+            <li><strong>Etiopía:</strong> Adís Abeba</li>
+            <li><strong>Ghana:</strong> Acra</li>
+          </ul>
+        </div>
+
+        <div class="ga-tile">
+          <h3>América del Norte y Central</h3>
+          <ul class="ga-cap-list">
+            <li><strong>Canadá:</strong> Ottawa</li>
+            <li><strong>Estados Unidos:</strong> Washington D. C.</li>
+            <li><strong>México:</strong> Ciudad de México</li>
+            <li><strong>Cuba:</strong> La Habana</li>
+            <li><strong>Costa Rica:</strong> San José</li>
+            <li><strong>Panamá:</strong> Ciudad de Panamá</li>
+          </ul>
+        </div>
+
+        <div class="ga-tile">
+          <h3>América del Sur</h3>
+          <ul class="ga-cap-list">
+            <li><strong>Argentina:</strong> Buenos Aires</li>
+            <li><strong>Brasil:</strong> Brasilia</li>
+            <li><strong>Chile:</strong> Santiago</li>
+            <li><strong>Colombia:</strong> Bogotá</li>
+            <li><strong>Perú:</strong> Lima</li>
+            <li><strong>Uruguay:</strong> Montevideo</li>
+          </ul>
+        </div>
+
+        <div class="ga-tile">
+          <h3>Oceanía</h3>
+          <ul class="ga-cap-list">
+            <li><strong>Australia:</strong> Canberra</li>
+            <li><strong>Nueva Zelanda:</strong> Wellington</li>
+            <li><strong>Fiyi:</strong> Suva</li>
+            <li><strong>Papúa Nueva Guinea:</strong> Port Moresby</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-memorizar" class="ga-card ga-accent-gold">
+      <span class="ga-badge ga-badge-gold">Técnicas de aprendizaje</span>
+      <h2>Cómo Aprender y Memorizar Capitales de Forma Duradera</h2>
+      <p>Memorizar listas largas sin contexto suele provocar confusiones entre países cercanos o ciudades conocidas. Estos métodos ayudan a fijar las capitales del mundo con mayor seguridad:</p>
+
+      <div class="ga-grid-2">
+        <div class="ga-tile">
+          <h3>Anclaje visual en el mapa</h3>
+          <p>Asocia cada capital a un rasgo físico concreto: su costa, un río, una cordillera o su posición dentro del país. Ubicar la ciudad en el mapa evita confundirla con otras del mismo continente.</p>
+        </div>
+        <div class="ga-tile">
+          <h3>Agrupación por regiones y cercanía</h3>
+          <p>Estudia primero un grupo reducido de países vecinos o de una misma subregión. Comparar dos o tres capitales próximas ayuda a notar diferencias de ubicación y nombre.</p>
+        </div>
+        <div class="ga-tile">
+          <h3>Distinción entre capital y ciudad más poblada</h3>
+          <p>En varios países la capital no es la mayor urbe ni la más famosa en el exterior. Identificar esos casos evita errores habituales en exámenes y juegos de geografía.</p>
+        </div>
+        <div class="ga-tile">
+          <h3>Práctica activa en ambos sentidos</h3>
+          <p>Alterna preguntas que piden la capital a partir del país con otras que piden el país a partir de la capital o de su localización sobre el mapa.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="curiosidades" class="ga-card ga-accent-ocean">
+      <span class="ga-badge">Datos verificados</span>
+      <h2>Curiosidades Geográficas sobre Capitales del Mundo</h2>
+      <p>La historia y la geografía de las capitales ofrecen contrastes que resultan útiles para recordarlas:</p>
+
+      <div class="ga-grid-2">
+        <div class="ga-tile">
+          <h3>Capitales planificadas</h3>
+          <p>Algunas capitales fueron creadas o elegidas con fines de equilibrio territorial y administración, como <strong>Brasilia</strong> en Brasil o <strong>Canberra</strong> en Australia, en lugar de coincidir con las mayores ciudades costeras.</p>
+        </div>
+        <div class="ga-tile">
+          <h3>Sedes institucionales repartidas</h3>
+          <p><strong>Sudáfrica</strong> reparte sus funciones institucionales entre distintas ciudades, figurando <strong>Pretoria</strong> como capital administrativa/ejecutiva, junto a Ciudad del Cabo (legislativa) y Bloemfontein (judicial).</p>
+        </div>
+        <div class="ga-tile">
+          <h3>Capitales junto a grandes ríos</h3>
+          <p>Muchas capitales crecieron junto a vías fluviales navegables o valles fértiles, como <strong>Buenos Aires</strong> junto al Río de la Plata, <strong>París</strong> en torno al Sena o <strong>Londres</strong> a orillas del Támesis.</p>
+        </div>
+        <div class="ga-tile">
+          <h3>Latitudes extremas</h3>
+          <p><strong>Reikiavik</strong>, capital de Islandia, es la capital de un Estado soberano situada más al norte del planeta, cerca del círculo polar ártico.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="preguntas-y-retos" class="ga-card ga-accent-emerald">
+      <span class="ga-badge ga-badge-emerald">Autoevaluación</span>
+      <h2>Ejemplos de Preguntas y Retos con sus Respuestas</h2>
+      <p>Pon a prueba tu memoria con estos cuatro ejemplos sobre capitales del mundo. Haz clic en cualquiera de las opciones para comprobar la respuesta correcta:</p>
+
+      <article class="ga-question-card">
+        <h3>Reto 1 · América del Sur</h3>
+        <p>¿Cuál es la capital de Colombia?</p>
+        <div class="ga-options">
+          <button type="button" class="ga-opt-btn" onclick="showCapAnswer('cap-ans-1')"><span class="ga-opt-letter">A</span><span>Medellín</span></button>
+          <button type="button" class="ga-opt-btn" onclick="showCapAnswer('cap-ans-1')"><span class="ga-opt-letter">B</span><span>Bogotá</span></button>
+          <button type="button" class="ga-opt-btn" onclick="showCapAnswer('cap-ans-1')"><span class="ga-opt-letter">C</span><span>Cartagena</span></button>
+          <button type="button" class="ga-opt-btn" onclick="showCapAnswer('cap-ans-1')"><span class="ga-opt-letter">D</span><span>Cali</span></button>
+        </div>
+        <div id="cap-ans-1" class="ga-answer-box">
+          <strong>Respuesta correcta: B) Bogotá.</strong> Bogotá es la capital de Colombia, situada en la cordillera oriental de los Andes.
+        </div>
+      </article>
+
+      <article class="ga-question-card">
+        <h3>Reto 2 · Oceanía</h3>
+        <p>¿Cuál es la capital de Australia?</p>
+        <div class="ga-options">
+          <button type="button" class="ga-opt-btn" onclick="showCapAnswer('cap-ans-2')"><span class="ga-opt-letter">A</span><span>Sídney</span></button>
+          <button type="button" class="ga-opt-btn" onclick="showCapAnswer('cap-ans-2')"><span class="ga-opt-letter">B</span><span>Melbourne</span></button>
+          <button type="button" class="ga-opt-btn" onclick="showCapAnswer('cap-ans-2')"><span class="ga-opt-letter">C</span><span>Canberra</span></button>
+          <button type="button" class="ga-opt-btn" onclick="showCapAnswer('cap-ans-2')"><span class="ga-opt-letter">D</span><span>Brisbane</span></button>
+        </div>
+        <div id="cap-ans-2" class="ga-answer-box">
+          <strong>Respuesta correcta: C) Canberra.</strong> Aunque Sídney y Melbourne son más pobladas, la capital de Australia es Canberra.
+        </div>
+      </article>
+
+      <article class="ga-question-card">
+        <h3>Reto 3 · África</h3>
+        <p>¿Cuál es la capital de Egipto?</p>
+        <div class="ga-options">
+          <button type="button" class="ga-opt-btn" onclick="showCapAnswer('cap-ans-3')"><span class="ga-opt-letter">A</span><span>Alejandría</span></button>
+          <button type="button" class="ga-opt-btn" onclick="showCapAnswer('cap-ans-3')"><span class="ga-opt-letter">B</span><span>El Cairo</span></button>
+          <button type="button" class="ga-opt-btn" onclick="showCapAnswer('cap-ans-3')"><span class="ga-opt-letter">C</span><span>Luxor</span></button>
+          <button type="button" class="ga-opt-btn" onclick="showCapAnswer('cap-ans-3')"><span class="ga-opt-letter">D</span><span>Asuán</span></button>
+        </div>
+        <div id="cap-ans-3" class="ga-answer-box">
+          <strong>Respuesta correcta: B) El Cairo.</strong> El Cairo se ubica junto al río Nilo y es la capital de Egipto.
+        </div>
+      </article>
+
+      <article class="ga-question-card">
+        <h3>Reto 4 · América del Norte</h3>
+        <p>¿Cuál es la capital de Canadá?</p>
+        <div class="ga-options">
+          <button type="button" class="ga-opt-btn" onclick="showCapAnswer('cap-ans-4')"><span class="ga-opt-letter">A</span><span>Toronto</span></button>
+          <button type="button" class="ga-opt-btn" onclick="showCapAnswer('cap-ans-4')"><span class="ga-opt-letter">B</span><span>Vancouver</span></button>
+          <button type="button" class="ga-opt-btn" onclick="showCapAnswer('cap-ans-4')"><span class="ga-opt-letter">C</span><span>Montreal</span></button>
+          <button type="button" class="ga-opt-btn" onclick="showCapAnswer('cap-ans-4')"><span class="ga-opt-letter">D</span><span>Ottawa</span></button>
+        </div>
+        <div id="cap-ans-4" class="ga-answer-box">
+          <strong>Respuesta correcta: D) Ottawa.</strong> Ottawa es la capital de Canadá, situada en la provincia de Ontario junto al río Ottawa.
+        </div>
+      </article>
+    </section>
+
+    <section id="estudio-progresivo" class="ga-card ga-accent-gold">
+      <span class="ga-badge ga-badge-gold">Plan de estudio</span>
+      <h2>Consejos para Estudiar las Capitales de Forma Progresiva</h2>
+      <p>En lugar de intentar aprender decenas de capitales en una sola sesión, conviene avanzar por etapas cortas y periódicas:</p>
+      <ol class="ga-steps">
+        <li><strong>Empieza por un continente conocido:</strong> selecciona primero el continente que te resulte más familiar y repasa sus países y capitales en bloques pequeños.</li>
+        <li><strong>Suma continentes de forma gradual:</strong> cuando domines un grupo, incorpora otro continente y mezcla ambos en repasos breves.</li>
+        <li><strong>Repasa lo que suele fallar:</strong> anota las capitales que confundes con frecuencia y vuelve a comprobarlas al día siguiente.</li>
+        <li><strong>Combina mapa, ficha y preguntas:</strong> localiza el país en el mapa, consulta datos básicos de su contexto geográfico y responde preguntas de opción múltiple.</li>
+      </ol>
+    </section>
+
+    <section id="practicar-con-geoatlas" class="ga-card ga-accent-ocean">
+      <span class="ga-badge">Práctica interactiva</span>
+      <h2>Cómo Practicar Geografía con GeoAtlas</h2>
+      <p>En <strong>GeoAtlas</strong> puedes llevar a la práctica el estudio de las capitales del mundo y de la geografía general mediante distintas herramientas interactivas:</p>
+      <ul class="ga-cap-list">
+        <li><strong>Capitales por continente y todo el mundo:</strong> localiza en el mapa el país correspondiente a la capital indicada, eligiendo un continente concreto o el modo mundial, con opción de pista y zoom.</li>
+        <li><strong>Países en el mapa y atlas temático:</strong> practica la ubicación de países y explora capas geográficas como relieve, continentes, ríos, océanos, climas o población.</li>
+        <li><strong>Fichas de países y juegos de 4 opciones:</strong> consulta información detallada de los países (población, superficie, coordenadas, clima, relieve y capital) y juega rondas de preguntas con cuatro opciones.</li>
+      </ul>
+      <p style="margin-top: 0.75rem;">Si quieres conocer más sobre las dinámicas lúdicas del proyecto, visita también nuestra página de <a href="https://aitordiazfernandez17-art.github.io/juegos-geografia.html" style="color: var(--ocean-mid); font-weight: 700;">juegos educativos de geografía</a>.</p>
+    </section>
+
+    <section class="ga-cta-banner">
+      <div>
+        <h2 style="margin: 0 0 0.3rem;">Pon a prueba lo que sabes sobre las capitales del mundo</h2>
+        <p style="margin: 0;">Accede a GeoAtlas para practicar con mapas interactivos, continentes, fichas de países y retos de preguntas.</p>
+      </div>
+      <a class="ga-btn ga-btn-gold" href="https://aitordiazfernandez17-art.github.io/">Entrar en GeoAtlas y practicar</a>
+    </section>
+  </main>
+
+  <footer class="ga-footer">
+    <div><strong>GeoAtlas 3.0</strong> — Aprendizaje interactivo de geografía y capitales del mundo.</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
+      <a href="https://aitordiazfernandez17-art.github.io/">Entrar en GeoAtlas y practicar</a>
+      <a href="https://aitordiazfernandez17-art.github.io/juegos-geografia.html">Juegos de geografía</a>
+    </div>
+  </footer>
+
+  <script>
+    function showCapAnswer(id) {
+      const box = document.getElementById(id);
+      if (box) box.classList.add('visible');
+    }
+  </script>
+</body>
+</html>
